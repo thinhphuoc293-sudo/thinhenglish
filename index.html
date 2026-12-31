@@ -68,6 +68,10 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
+                <button id="installPwaBtn" type="button" onclick="triggerPwaInstall()" class="hidden px-2.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1 active:scale-95 transition" title="Cài đặt ứng dụng">
+                    <i class="fa-solid fa-download text-xs"></i>
+                    <span class="hidden sm:inline">Cài app</span>
+                </button>
                 <button type="button" onclick="openStreakModal()" class="px-2.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold text-xs active:scale-95 transition" title="Chuỗi ngày học liên tiếp">
                     <span>🔥</span>
                     <span id="streakCount">0</span>
@@ -118,6 +122,45 @@
                         <div id="homeStatLessons" class="text-lg font-extrabold leading-none">0/10</div>
                         <div id="homeLblStatLessons" class="text-[10px] font-semibold text-indigo-100 mt-1">Bài học</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- CÂY HỌC TẬP (XP & THĂNG CẤP) -->
+            <div class="bg-[#f8fbff] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                        <h3 id="treeStageTitle" class="text-2xl font-extrabold text-[#1e3a5f] dark:text-sky-300 leading-tight">Hạt giống</h3>
+                        <p id="treeStageDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Mỗi bài hoàn thành bổ sung XP cho cây. Cây lớn dần theo tiến độ của toàn bộ khoá học.</p>
+                    </div>
+                    <div id="treeIllustration" class="w-24 h-24 shrink-0 flex items-center justify-center"></div>
+                </div>
+
+                <!-- Hộp tiến độ XP & 6 mốc cấp độ -->
+                <div class="bg-[#eaf3fc] dark:bg-slate-900/70 border border-sky-100 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <p id="treeXpRemainText" class="text-xs font-extrabold text-[#1e3a5f] dark:text-slate-100">Còn 100 XP để đạt Nảy mầm</p>
+                        <span id="treeXpPercentBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-300 shadow-sm shrink-0">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-sky-200/70 dark:bg-slate-700 overflow-hidden">
+                        <div id="treeXpProgressBar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <div id="treeStagesGrid" class="grid grid-cols-6 gap-1 pt-1 text-center"></div>
+                    <p id="treeTotalXpLabel" class="text-[10px] font-bold text-sky-800/70 dark:text-slate-400 text-right">Tổng XP: 0</p>
+                </div>
+
+                <!-- Hộp chuỗi ngày học trong tuần (T2 - CN) -->
+                <div class="bg-[#eaf3fc] dark:bg-slate-900/70 border border-sky-100 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span id="treeStreakFlame" class="text-2xl opacity-40 leading-none mt-0.5">🔥</span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-extrabold text-[#1e3a5f] dark:text-white leading-tight">
+                                <span id="treeStreakNumber" class="text-2xl mr-1">0</span>
+                                <span id="treeStreakUnit">ngày học liên tiếp</span>
+                            </p>
+                            <p id="treeStreakHint" class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Học một bài hoặc ôn thẻ để nhóm lửa lại.</p>
+                        </div>
+                    </div>
+                    <div id="treeWeekDots" class="grid grid-cols-7 gap-1.5 text-center pt-1"></div>
                 </div>
             </div>
 
@@ -458,14 +501,14 @@
                 </div>
             </div>
 
-            <!-- THẺ QUẢN LÝ TÀI KHOẢN (giống Learning streak) -->
+            <!-- THẺ QUẢN LÝ TÀI KHOẢN -->
             <button id="profileAccountManageCard" type="button" onclick="openAccountManageModal()" class="w-full text-left bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3 active:scale-[0.98] transition">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl shrink-0">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
                     <div class="min-w-0">
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white truncate">Quản lý tài khoản</h4>
+                        <h4 id="lblProfileAccManageTitle" class="font-extrabold text-sm text-slate-900 dark:text-white truncate">Quản lý tài khoản</h4>
                         <p id="profileAccountManageSub" class="text-xs text-slate-500 dark:text-slate-400 truncate">SĐT • Email • Mật khẩu</p>
                     </div>
                 </div>
@@ -567,11 +610,14 @@
 
         <!-- TAB 3: MY CARDS -->
         <section id="tab-vocab" class="hidden space-y-4">
-            <div class="flex items-center justify-between px-1">
+            <div class="flex items-center justify-between px-1 gap-2">
                 <div>
                     <h2 id="myCardsTitle" class="font-extrabold text-lg text-slate-900 dark:text-white">My Cards</h2>
                     <p id="myCardsSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Thêm và quản lý các từ vựng của riêng bạn</p>
                 </div>
+                <button type="button" onclick="openGame('quiz')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 text-xs font-bold shrink-0 active:scale-95 transition">
+                    Ôn nhanh
+                </button>
             </div>
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
                 <button type="button" onclick="toggleAddForm()" class="w-full px-4 py-3.5 flex items-center justify-between font-bold text-sm text-indigo-600 dark:text-indigo-400">
@@ -614,11 +660,44 @@
                     </div>
                     <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
                 </button>
+                <button type="button" onclick="openTool('ipa')" class="w-full text-left bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 active:scale-[0.98] transition">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-font"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-sm">Bảng IPA tiếng Anh</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Nguyên âm đơn, nguyên âm đôi & phụ âm</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+                </button>
+                <button type="button" onclick="openTool('speaking')" class="w-full text-left bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 active:scale-[0.98] transition">
+                    <div class="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-microphone"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-sm">Luyện nói (Speaking)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Đọc mẫu, thu âm & chấm độ khớp phát âm</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+                </button>
+                <button type="button" onclick="openTool('dictation')" class="w-full text-left bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 active:scale-[0.98] transition">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-headphones"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-sm">Nghe chép chính tả</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Nghe từ/câu mẫu & gõ lại để kiểm tra</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+                </button>
+                <button type="button" onclick="openTool('writing')" class="w-full text-left bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 active:scale-[0.98] transition">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-sm">Chấm điểm Writing</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Phân tích từ vựng, câu & gợi ý nâng điểm</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+                </button>
             </div>
             <div id="tool-active-wrapper" class="hidden space-y-4">
                 <button type="button" onclick="backToToolsHub()" class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 py-1">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại Công cụ
                 </button>
+                <!-- 1. Tra cứu & Dịch thuật -->
                 <div id="tool-dict" class="hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
                     <h3 class="font-extrabold text-base">Tra cứu & Dịch thuật</h3>
                     <form onsubmit="lookupWord(event)" class="flex gap-2">
@@ -626,6 +705,62 @@
                         <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shrink-0">Tra</button>
                     </form>
                     <div id="dictResult" class="hidden space-y-3 pt-2 border-t border-slate-100 dark:border-slate-700"></div>
+                </div>
+                <!-- 2. Bảng IPA tiếng Anh -->
+                <div id="tool-ipa" class="hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="font-extrabold text-base">Bảng IPA tiếng Anh</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Chạm vào từng ô để nghe từ ví dụ mẫu.</p>
+                    </div>
+                    <div id="ipaContainer" class="space-y-4"></div>
+                </div>
+                <!-- 3. Luyện nói (Speaking) -->
+                <div id="tool-speaking" class="hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-base">Luyện nói (Speaking)</h3>
+                        <button type="button" onclick="nextSpeakingPrompt()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Đổi câu khác</button>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Câu mẫu để đọc</p>
+                        <p id="speakingTarget" class="text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed"></p>
+                        <button type="button" onclick="speakText(document.getElementById('speakingTarget').textContent, 0.9)" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                            <i class="fa-solid fa-volume-high"></i> Nghe mẫu
+                        </button>
+                    </div>
+                    <button id="speakingRecordBtn" type="button" onclick="startSpeakingPractice()" class="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-microphone"></i> Bấm để nói
+                    </button>
+                    <div id="speakingResult" class="hidden p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1 text-xs"></div>
+                </div>
+                <!-- 4. Nghe chép chính tả -->
+                <div id="tool-dictation" class="hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-base">Nghe chép chính tả</h3>
+                        <button type="button" onclick="nextDictationItem()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Câu mới</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="playDictationAudio(1.0)" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <i class="fa-solid fa-volume-high"></i> Nghe chuẩn
+                        </button>
+                        <button type="button" onclick="playDictationAudio(0.65)" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <i class="fa-solid fa-turtle"></i> Nghe chậm
+                        </button>
+                    </div>
+                    <textarea id="dictationInput" rows="3" placeholder="Gõ lại từ hoặc câu bạn vừa nghe..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500"></textarea>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="checkDictation()" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">Kiểm tra</button>
+                        <button type="button" onclick="revealDictation()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">Xem đáp án</button>
+                    </div>
+                    <div id="dictationResult" class="hidden p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs space-y-1"></div>
+                </div>
+                <!-- 5. Chấm điểm Writing -->
+                <div id="tool-writing" class="hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
+                    <h3 class="font-extrabold text-base">Chấm điểm Writing</h3>
+                    <textarea id="writingInput" rows="6" placeholder="Nhập đoạn văn tiếng Anh của bạn (tối thiểu 20 từ để nhận đánh giá chi tiết)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500"></textarea>
+                    <button type="button" onclick="gradeWriting()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm active:scale-95 transition">
+                        <i class="fa-solid fa-check-double mr-1"></i> Phân tích & Chấm điểm
+                    </button>
+                    <div id="writingResult" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2 text-xs"></div>
                 </div>
             </div>
         </section>
@@ -706,8 +841,8 @@
                 <div id="streakCalendarGrid" class="grid grid-cols-7 gap-2"></div>
                 <div class="pt-3 space-y-2.5">
                     <div class="flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                        <span class="inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] bg-[#1b4f72]"></span><span>Studied</span></span>
-                        <span class="inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] border-2 border-[#1b4f72] dark:border-sky-400 bg-transparent"></span><span>Today</span></span>
+                        <span class="inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] bg-[#1b4f72]"></span><span id="streakLegendStudied">Studied</span></span>
+                        <span class="inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] border-2 border-[#1b4f72] dark:border-sky-400 bg-transparent"></span><span id="streakLegendToday">Today</span></span>
                     </div>
                     <p id="streakMonthCount" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 study days this month</p>
                 </div>
@@ -722,141 +857,62 @@
                 <button type="button" onclick="closeAccountManageModal()" class="w-10 h-10 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-[#0f3d5e] dark:text-slate-100 flex items-center justify-center active:scale-95 transition">
                     <i class="fa-solid fa-arrow-left text-lg"></i>
                 </button>
-                <h2 class="text-lg font-extrabold text-[#0f3d5e] dark:text-white">Quản lý tài khoản</h2>
+                <h2 id="accManageModalTitle" class="text-lg font-extrabold text-[#0f3d5e] dark:text-white">Quản lý tài khoản</h2>
             </div>
 
             <div class="bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-3xl p-5 shadow-sm space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h3 class="font-extrabold text-base text-[#0f3d5e] dark:text-white">Bảo mật & thông tin cá nhân</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Nhập đúng mật khẩu hiện tại để thay đổi SĐT, email hoặc mật khẩu.</p>
+                        <h3 id="accManageSecTitle" class="font-extrabold text-base text-[#0f3d5e] dark:text-white">Bảo mật & thông tin cá nhân</h3>
+                        <p id="accManageSecDesc" class="text-xs text-slate-500 dark:text-slate-400">Nhập đúng mật khẩu hiện tại để thay đổi SĐT, email hoặc mật khẩu.</p>
                     </div>
                     <span id="profileAccountPhoneBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Chưa có SĐT</span>
                 </div>
 
-                <!-- 1. Số điện thoại -->
                 <form onsubmit="handleUpdateAccountPhone(event)" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-2">
                     <div class="flex items-center justify-between">
-                        <label for="accPhoneInput" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">1. Số điện thoại</label>
-                        <span class="text-[10px] text-slate-400">Cần mật khẩu</span>
+                        <label id="accLblPhone" for="accPhoneInput" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">1. Số điện thoại</label>
+                        <span id="accNeedPass1" class="text-[10px] text-slate-400">Cần mật khẩu</span>
                     </div>
                     <input id="accPhoneInput" type="tel" required placeholder="Nhập số điện thoại mới (vd: 0912345678)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
                     <input id="accPhonePasswordInput" type="password" required placeholder="Nhập mật khẩu tài khoản hiện tại" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
+                    <button id="accBtnSavePhone" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
                         Lưu số điện thoại
                     </button>
                 </form>
 
-                <!-- 2. Thay đổi email -->
                 <form onsubmit="handleUpdateAccountEmail(event)" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-2">
                     <div class="flex items-center justify-between">
-                        <label for="accEmailInput" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">2. Thay đổi email</label>
-                        <span class="text-[10px] text-slate-400">Cần mật khẩu</span>
+                        <label id="accLblEmail" for="accEmailInput" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">2. Thay đổi email</label>
+                        <span id="accNeedPass2" class="text-[10px] text-slate-400">Cần mật khẩu</span>
                     </div>
                     <input id="accEmailInput" type="email" required placeholder="Nhập email mới" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
                     <input id="accEmailPasswordInput" type="password" required placeholder="Nhập mật khẩu tài khoản hiện tại" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
+                    <button id="accBtnSaveEmail" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
                         Đổi email
                     </button>
                 </form>
 
-                <!-- 3. Thay đổi mật khẩu -->
                 <form onsubmit="handleUpdateAccountPassword(event)" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-2">
                     <div class="flex items-center justify-between">
-                        <label for="accCurrentPasswordInput" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">3. Mật khẩu</label>
-                        <span class="text-[10px] text-slate-400">Từ 6 ký tự</span>
+                        <label id="accLblPass" for="accCurrentPasswordInput" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">3. Mật khẩu</label>
+                        <span id="accPassHint" class="text-[10px] text-slate-400">Từ 6 ký tự</span>
                     </div>
                     <input id="accCurrentPasswordInput" type="password" required placeholder="Mật khẩu hiện tại" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
                     <input id="accNewPasswordInput" type="password" minlength="6" required placeholder="Mật khẩu mới (từ 6 ký tự)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
                     <input id="accConfirmNewPasswordInput" type="password" minlength="6" required placeholder="Nhập lại mật khẩu mới" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:opacity-95 text-white font-bold text-xs active:scale-95 transition">
+                    <button id="accBtnSavePass" type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:opacity-95 text-white font-bold text-xs active:scale-95 transition">
                         Đổi mật khẩu
                     </button>
                 </form>
-            </div>
-        </div>
-    </div>
 
-    <!-- ================= MODAL ĐĂNG NHẬP ================= -->
-    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-sm bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[90vh] overflow-y-auto no-scrollbar">
-            <div class="flex items-center justify-between">
-                <h3 id="authModalTitle" class="font-extrabold text-lg">Đăng nhập ThinhEnglish</h3>
-                <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div id="authStatusBanner" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-800 dark:text-amber-200 leading-relaxed">
-                Tài khoản cục bộ lưu trên trình duyệt hiện tại. Nên <b>Xuất file .json</b> định kỳ hoặc bật <b>Firebase</b> để đồng bộ đa thiết bị.
-            </div>
-
-            <div id="authErrorBox" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 text-xs font-medium text-rose-600 dark:text-rose-300"></div>
-
-            <div id="authSignedOutView" class="space-y-3">
-                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900">
-                    <button id="authModeLoginBtn" type="button" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
-                        Đăng nhập
-                    </button>
-                    <button id="authModeRegisterBtn" type="button" onclick="switchAuthMode('register')" class="py-2 rounded-xl text-xs font-bold transition-all text-slate-500 dark:text-slate-400">
-                        Tạo tài khoản
-                    </button>
-                </div>
-
-                <div id="authCreatedSecretBox" class="hidden p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700 space-y-2">
+                <!-- DANH SÁCH TÀI KHOẢN ĐÃ TẠO TRÊN THIẾT BỊ -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
-                            <i class="fa-solid fa-circle-check mr-1"></i> Tạo tài khoản thành công!
-                        </span>
-                        <button type="button" onclick="copyGeneratedPassword()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white active:scale-95 transition">
-                            Copy mật khẩu
-                        </button>
+                        <span id="accLblRegisteredList" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">4. Tài khoản đã tạo trên máy</span>
+                        <span id="registeredAccountsCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300">0 tài khoản</span>
                     </div>
-                    <p class="text-[11px] text-emerald-800 dark:text-emerald-200 leading-relaxed">
-                        Tài khoản <b id="createdAccountEmail"></b> đã gắn với mật khẩu bạn vừa tạo.
-                    </p>
-                    <div id="createdAccountPassword" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 font-mono text-sm font-extrabold text-slate-900 dark:text-white tracking-wider text-center select-all"></div>
-                </div>
-
-                <form id="localAuthForm" onsubmit="handleLocalAuthSubmit(event)" class="space-y-2.5">
-                    <input id="authNameInput" type="text" placeholder="Tên hiển thị (vd: Thịnh)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                    <input id="authEmailInput" type="email" required placeholder="Email cá nhân (bắt buộc)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                    <div id="authPasswordWrap" class="space-y-2">
-                        <input id="authPasswordInput" type="password" minlength="6" required placeholder="Mật khẩu cá nhân (từ 6 ký tự)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                        <input id="authConfirmPasswordInput" type="password" minlength="6" placeholder="Nhập lại mật khẩu cá nhân" class="hidden w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500">
-                    </div>
-                    <p id="authAutoPassHint" class="hidden text-[11px] text-indigo-600 dark:text-indigo-400 font-medium px-1">
-                        <i class="fa-solid fa-shield-check mr-1"></i> Mật khẩu bạn tự tạo sẽ gắn chặt với email này.
-                    </p>
-                    <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
-                        <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
-                    </button>
-                </form>
-
-                <div class="space-y-2 pt-1">
-                    <button type="button" onclick="continueAsGuest()" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
-                        Tiếp tục dùng trên máy (không cần đăng nhập)
-                    </button>
-                </div>
-            </div>
-
-            <div id="authSignedInView" class="hidden text-center space-y-4">
-                <img id="authUserAvatarImg" src="https://placehold.co/96x96/4f46e5/ffffff?text=U" onerror="this.src='https://placehold.co/96x96/4f46e5/ffffff?text=U'" alt="Avatar" class="w-20 h-20 rounded-full object-cover mx-auto border-4 border-indigo-100 dark:border-indigo-900">
-                <div>
-                    <h4 id="authUserName" class="font-extrabold text-base"></h4>
-                    <p id="authUserEmail" class="text-xs text-slate-500 dark:text-slate-400"></p>
-                    <span id="authProviderBadge" class="inline-block mt-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300"></span>
-                </div>
-                <div class="space-y-2">
-                    <button type="button" onclick="syncCloudNow(true)" class="w-full py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 font-bold text-xs active:scale-95 transition">
-                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Lưu & đồng bộ ngay
-                    </button>
-                    <button type="button" onclick="openStudyHistoryModal()" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
-                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Xem lịch sử học đã lưu
-                    </button>
-                    <button type="button" onclick="signOutUser()" class="w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-bold text-sm active:scale-95 transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Đăng xuất
-                    </button>
+                    <div id="registeredAccountsList" class="space-y-2 max-h-56 overflow-y-auto no-scrollbar"></div>
                 </div>
             </div>
         </div>
@@ -871,6 +927,9 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
+            <button id="btnCheckUpdate" type="button" onclick="checkForAppUpdate()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                <i class="fa-solid fa-rotate"></i> Kiểm tra cập nhật ứng dụng
+            </button>
             <button type="button" onclick="exportData()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
                 <i class="fa-solid fa-download"></i> Xuất file sao lưu (.json)
             </button>
@@ -951,351 +1010,171 @@
         const STORAGE_KEY_STUDY_DAYS = 'thinhenglish_study_days_v1';
         const STORAGE_KEY_LAST_STREAK_DATE = 'thinhenglish_last_streak_date_v1';
         const STORAGE_KEY_STUDY_HISTORY = 'thinhenglish_study_history_v1';
+        const STORAGE_KEY_XP = 'thinhenglish_xp_v1';
         const PIN_STORAGE_KEY = 'thinhenglish_pin_auth_v1';
         const LOCAL_ACCOUNTS_KEY = 'thinhenglish_local_accounts_v1';
+        const LOCAL_ACCOUNTS_BACKUP_KEY = 'thinhenglish_local_accounts_backup_v1';
         const LOCAL_SESSION_KEY = 'thinhenglish_local_session_v1';
 
+        const XP_PER_LESSON = 100;
+        const TREE_STAGES = [
+            { level: 1, code: '01', vi: 'Hạt giống', en: 'Seed', minXp: 0 },
+            { level: 2, code: '02', vi: 'Nảy mầm', en: 'Sprout', minXp: 100 },
+            { level: 3, code: '03', vi: 'Phát triển thân', en: 'Growing', minXp: 300 },
+            { level: 4, code: '04', vi: 'Phân cành', en: 'Branching', minXp: 600 },
+            { level: 5, code: '05', vi: 'Ra lá', en: 'Leafing', minXp: 1000 },
+            { level: 6, code: '06', vi: 'Kết trái', en: 'Fruiting', minXp: 1500 }
+        ];
+
         const DEFAULT_VOCAB_EN = [
-            { id: 'v1', word: 'resilient', phonetic: '/rɪˈzɪliənt/', topic: 'IELTS', meaning: 'kiên cường, có khả năng phục hồi', example: 'She is a resilient person who overcomes every obstacle.', mastered: false },
-            { id: 'v2', word: 'curriculum', phonetic: '/kəˈrɪkjələm/', topic: 'Education', meaning: 'chương trình giảng dạy', example: 'The school updated its science curriculum this year.', mastered: false },
-            { id: 'v3', word: 'diligent', phonetic: '/ˈdɪlɪdʒənt/', topic: 'Character', meaning: 'chăm chỉ, siêng năng', example: 'He is a diligent student who never misses a class.', mastered: false },
-            { id: 'v4', word: 'comprehension', phonetic: '/ˌkɒmprɪˈhenʃn/', topic: 'Education', meaning: 'sự hiểu thấu, đọc hiểu', example: 'Reading regularly improves your comprehension.', mastered: false },
-            { id: 'v5', word: 'scholarship', phonetic: '/ˈskɒləʃɪp/', topic: 'Education', meaning: 'học bổng', example: 'She won a full scholarship to study abroad.', mastered: false }
+            { id: 'def-1', word: 'resilient', phonetic: '/rɪˈzɪliənt/', meaning: 'kiên cường, có khả năng phục hồi', example: 'She is a resilient person who overcomes every obstacle.', topic: 'IELTS', mastered: false },
+            { id: 'def-2', word: 'curriculum', phonetic: '/kəˈrɪkjələm/', meaning: 'chương trình giảng dạy', example: 'The school updated its science curriculum this year.', topic: 'Education', mastered: false },
+            { id: 'def-3', word: 'scholarship', phonetic: '/ˈskɒləʃɪp/', meaning: 'học bổng', example: 'He won a full scholarship to study abroad.', topic: 'Education', mastered: false },
+            { id: 'def-4', word: 'proficiency', phonetic: '/prəˈfɪʃənsi/', meaning: 'sự thành thạo', example: 'High proficiency in English opens many career doors.', topic: 'IELTS', mastered: false },
+            { id: 'def-5', word: 'collaborate', phonetic: '/kəˈlæbəreɪt/', meaning: 'hợp tác, cộng tác', example: 'Students collaborate on group projects every Friday.', topic: 'Education', mastered: false }
         ];
 
         const EDUCATION_LESSONS = [
-            {
-                id: 'edu-1',
-                title: 'Bài 1: Hệ thống & loại hình giáo dục',
-                words: [
-                    { word: 'early childhood education', phonetic: '/ˈɜː.li ˈtʃaɪldhʊd ˌɛdjʊˈkeɪʃn̩/', meaning: 'giáo dục mầm non', example: 'Early childhood education builds strong social foundations.' },
-                    { word: 'compulsory education', phonetic: '/kəmˈpʌlsəri ˌɛdjʊˈkeɪʃn̩/', meaning: 'giáo dục bắt buộc', example: 'Compulsory education usually lasts until age sixteen.' },
-                    { word: 'vocational training', phonetic: '/vəʊˈkeɪʃənl ˈtreɪnɪŋ/', meaning: 'đào tạo nghề', example: 'Vocational training prepares students for skilled trades.' },
-                    { word: 'state school', phonetic: '/steɪt skuːl/', meaning: 'trường công lập', example: 'Most children in the area attend a state school.' },
-                    { word: 'distance learning', phonetic: '/ˈdɪs.təns ˈlɜːnɪŋ/', meaning: 'học từ xa', example: 'Distance learning makes university accessible to remote learners.' },
-                    { word: 'private tuition', phonetic: '/ˈpraɪvət ˈtjuːʃən/', meaning: 'dạy kèm riêng', example: 'Some parents pay for private tuition before exams.' },
-                    { word: 'higher education', phonetic: '/ˈhaɪə ˌɛdjʊˈkeɪʃn̩/', meaning: 'giáo dục đại học', example: 'Higher education opens doors to specialized careers.' },
-                    { word: 'boarding school', phonetic: '/ˈbɔːdɪŋ skuːl/', meaning: 'trường nội trú', example: 'She moved to a boarding school at age twelve.' },
-                    { word: 'adult literacy', phonetic: '/əˈdʌlt ˈlɪt.rə.si/', meaning: 'xóa mù chữ cho người lớn', example: 'Community programs help improve adult literacy.' },
-                    { word: 'lifelong learning', phonetic: '/ˈlaɪflɒŋ ˈlɜːnɪŋ/', meaning: 'học tập suốt đời', example: 'Lifelong learning is essential in a fast-changing economy.' }
-                ]
-            },
-            {
-                id: 'edu-2',
-                title: 'Bài 2: Chương trình học & đánh giá',
-                words: [
-                    { word: 'extracurricular activity', phonetic: '/ˌekstrəkəˈrɪkjələr ækˈtɪvəti/', meaning: 'hoạt động ngoại khóa', example: 'Joining a debate club is a great extracurricular activity.' },
-                    { word: 'teaching material', phonetic: '/ˈtiːtʃɪŋ məˈtɪəriəl/', meaning: 'tài liệu giảng dạy', example: 'Teachers update their teaching material every semester.' },
-                    { word: 'entrance exam', phonetic: '/ˈentrəns ɪɡˈzæm/', meaning: 'kỳ thi tuyển sinh', example: 'She studied hard for the university entrance exam.' },
-                    { word: 'elective course', phonetic: '/ɪˈlektɪv kɔːs/', meaning: 'khóa học tự chọn', example: 'I chose photography as an elective course.' },
-                    { word: 'core subject', phonetic: '/kɔː ˈsʌbdʒɪkt/', meaning: 'môn học chính', example: 'Mathematics and English are core subjects.' },
-                    { word: 'lesson plan', phonetic: '/ˈlesn plæn/', meaning: 'kế hoạch bài học', example: 'A clear lesson plan keeps the class on track.' },
-                    { word: 'syllabus', phonetic: '/ˈsɪləbəs/', meaning: 'giáo trình', example: 'The syllabus lists all required readings.' },
-                    { word: 'module', phonetic: '/ˈmɒdjuːl/', meaning: 'học phần', example: 'This module focuses on academic writing.' },
-                    { word: 'workload', phonetic: '/ˈwɜːkləʊd/', meaning: 'khối lượng công việc', example: 'The workload increases sharply in the final year.' },
-                    { word: 'coursework', phonetic: '/ˈkɔːswɜːk/', meaning: 'khóa học / bài tập môn học', example: 'Coursework accounts for forty percent of the grade.' },
-                    { word: 'assessment', phonetic: '/əˈsesmənt/', meaning: 'đánh giá', example: 'Continuous assessment reduces exam stress.' },
-                    { word: 'curriculum', phonetic: '/kəˈrɪk.jə.ləm/', meaning: 'chương trình giảng dạy', example: 'The school updated its science curriculum this year.' }
-                ]
-            },
-            {
-                id: 'edu-3',
-                title: 'Bài 3: Kết quả & nhân sự giáo dục',
-                words: [
-                    { word: 'pass rate', phonetic: '/pɑːs reɪt/', meaning: 'tỷ lệ đậu', example: 'The pass rate rose significantly after tutoring.' },
-                    { word: 'teaching assistant', phonetic: '/ˈtiːtʃɪŋ əˈsɪstənt/', meaning: 'trợ giảng', example: 'The teaching assistant graded the lab reports.' },
-                    { word: 'transcript', phonetic: '/ˈtrænskrɪpt/', meaning: 'bản ghi điểm / bảng điểm', example: 'You need an official transcript to apply.' },
-                    { word: 'learning outcome', phonetic: '/ˈlɜːnɪŋ ˈaʊtkʌm/', meaning: 'kết quả học tập', example: 'Each unit defines clear learning outcomes.' },
-                    { word: 'undergraduate', phonetic: '/ˌʌndəˈɡrædʒuət/', meaning: 'sinh viên đại học', example: 'Undergraduate students can apply for internships.' },
-                    { word: 'academic achievement', phonetic: '/ˌækəˈdemɪk əˈtʃiːvmənt/', meaning: 'thành tích học tập', example: 'Her academic achievement earned her a medal.' },
-                    { word: 'mature student', phonetic: '/məˈtjʊə ˈstjuːdənt/', meaning: 'sinh viên trưởng thành', example: 'As a mature student, he brings rich work experience.' },
-                    { word: 'mock exam', phonetic: '/mɒk ɪɡˈzæm/', meaning: 'bài kiểm tra thử', example: 'A mock exam helps you manage test time.' },
-                    { word: 'dropout rate', phonetic: '/ˈdrɒpaʊt reɪt/', meaning: 'tỷ lệ bỏ học', example: 'Financial support helps lower the dropout rate.' },
-                    { word: 'grade inflation', phonetic: '/ɡreɪd ɪnˈfleɪʃən/', meaning: 'lạm phát điểm số', example: 'Universities are concerned about grade inflation.' },
-                    { word: 'tutor', phonetic: '/ˈtjuːtə/', meaning: 'gia sư', example: 'A tutor helped him improve his pronunciation.' },
-                    { word: 'feedback', phonetic: '/ˈfiːdbæk/', meaning: 'nhận xét', example: 'Constructive feedback improves essays quickly.' },
-                    { word: 'postgraduate', phonetic: '/ˌpəʊstˈɡrædʒuət/', meaning: 'sau đại học', example: 'She is doing postgraduate research in linguistics.' },
-                    { word: 'head teacher', phonetic: '/hed ˈtiːtʃə/', meaning: 'hiệu trưởng', example: 'The head teacher welcomed new parents.' }
-                ]
-            },
-            {
-                id: 'edu-4',
-                title: 'Bài 4: Kỹ năng học tập & lớp học',
-                words: [
-                    { word: 'group work', phonetic: '/ɡruːp wɜːk/', meaning: 'làm việc nhóm', example: 'Group work encourages peer collaboration.' },
-                    { word: 'student body', phonetic: '/ˈstjuːdənt ˈbɒdi/', meaning: 'toàn thể sinh viên', example: 'The student body represents diverse cultures.' },
-                    { word: 'time management', phonetic: '/taɪm ˈmænɪdʒmənt/', meaning: 'quản lý thời gian', example: 'Good time management prevents last-minute cramming.' },
-                    { word: 'tuition fees', phonetic: '/ˈtjuːʃən fiːz/', meaning: 'học phí', example: 'Tuition fees can be paid in installments.' },
-                    { word: 'independent study', phonetic: '/ˌɪndɪˈpendənt ˈstʌdi/', meaning: 'tự học có định hướng', example: 'Independent study builds research habits.' },
-                    { word: 'access to', phonetic: '/ˈækses tuː/', meaning: 'quyền truy cập vào', example: 'Students have access to online journals.' },
-                    { word: 'alumni', phonetic: '/əˈlʌmnaɪ/', meaning: 'cựu sinh viên', example: 'Alumni mentor current graduates.' },
-                    { word: 'peer review', phonetic: '/pɪə rɪˈvjuː/', meaning: 'đánh giá chéo', example: 'Peer review helps spot unclear arguments.' },
-                    { word: 'critical thinking', phonetic: '/ˈkrɪtɪkəl ˈθɪŋkɪŋ/', meaning: 'tư duy phản biện', example: 'Essays test critical thinking rather than memory.' },
-                    { word: 'note taking', phonetic: '/nəʊt ˈteɪkɪŋ/', meaning: 'ghi chú', example: 'Effective note taking saves revision time.' },
-                    { word: 'rote learning', phonetic: '/rəʊt ˈlɜːnɪŋ/', meaning: 'học vẹt', example: 'Rote learning rarely leads to deep mastery.' },
-                    { word: 'problem solving', phonetic: '/ˈprɒbləm ˈsɒlvɪŋ/', meaning: 'giải quyết vấn đề', example: 'Lab tasks train practical problem solving.' },
-                    { word: 'study skills', phonetic: '/ˈstʌdi skɪlz/', meaning: 'kỹ năng học tập', example: 'Workshops teach active study skills.' },
-                    { word: 'revision', phonetic: '/rɪˈvɪʒən/', meaning: 'ôn tập', example: 'Daily revision keeps formulas fresh.' },
-                    { word: 'peer', phonetic: '/pɪə/', meaning: 'bạn đồng trang lứa / đồng nghiệp', example: 'Discuss difficult concepts with a peer.' },
-                    { word: 'class size', phonetic: '/klɑːs saɪz/', meaning: 'quy mô lớp học', example: 'Smaller class sizes allow more speaking time.' }
-                ]
-            },
-            {
-                id: 'edu-5',
-                title: 'Bài 5: Cơ hội, tài chính & quá trình học',
-                words: [
-                    { word: 'educational inequality', phonetic: '/ˌedʒʊˈkeɪʃənl ˌɪnɪˈkwɒləti/', meaning: 'bất bình đẳng giáo dục', example: 'Funding gaps widen educational inequality.' },
-                    { word: 'grasp', phonetic: '/ɡrɑːsp/', meaning: 'nắm bắt', example: 'It took a week to grasp the grammar rule.' },
-                    { word: 'student loan', phonetic: '/ˈstjuːdənt ləʊn/', meaning: 'khoản vay sinh viên', example: 'Many graduates repay a student loan for years.' },
-                    { word: 'widening participation', phonetic: '/ˈwaɪdənɪŋ ˌpɑːtɪsɪˈpeɪʃən/', meaning: 'mở rộng sự tham gia', example: 'Scholarships support widening participation.' },
-                    { word: 'mentor', phonetic: '/ˈmentɔː/', meaning: 'người hướng dẫn', example: 'A mentor guided her thesis proposal.' },
-                    { word: 'enrol', phonetic: '/ɪnˈrəʊl/', meaning: 'đăng ký / tham gia', example: 'You can enrol online before September.' },
-                    { word: 'excel', phonetic: '/ɪkˈsel/', meaning: 'xuất sắc', example: 'He excels in applied mathematics.' },
-                    { word: 'inclusive education', phonetic: '/ɪnˈkluːsɪv ˌedʒʊˈkeɪʃn/', meaning: 'giáo dục hòa nhập', example: 'Inclusive education supports every learner.' },
-                    { word: 'memorise', phonetic: '/ˈmeməraɪz/', meaning: 'ghi nhớ', example: 'Try to understand before you memorise.' },
-                    { word: 'specialise in', phonetic: '/ˈspeʃəlaɪz ɪn/', meaning: 'chuyên về', example: 'She plans to specialise in data science.' },
-                    { word: 'scholarship', phonetic: '/ˈskɒləʃɪp/', meaning: 'học bổng', example: 'She won a full scholarship to study abroad.' },
-                    { word: 'graduate', phonetic: '/ˈɡrædʒueɪt/', meaning: 'tốt nghiệp', example: 'They will graduate with honors next June.' },
-                    { word: 'supervise', phonetic: '/ˈsuːpəvaɪz/', meaning: 'giám sát', example: 'Professors supervise doctoral dissertations.' },
-                    { word: 'social mobility', phonetic: '/ˈsəʊʃl məʊˈbɪləti/', meaning: 'di chuyển xã hội', example: 'Quality schooling drives social mobility.' },
-                    { word: 'retake', phonetic: '/ˌriːˈteɪk/', meaning: 'thi lại', example: 'He decided to retake the listening test.' },
-                    { word: 'special education needs', phonetic: '/ˈspeʃl ˌedʒʊˈkeɪʃn niːdz/', meaning: 'nhu cầu giáo dục đặc biệt', example: 'Schools need trained staff for special education needs.' },
-                    { word: 'student debt', phonetic: '/ˈstjuːdənt det/', meaning: 'nợ sinh viên', example: 'Rising costs have increased student debt.' },
-                    { word: 'major in', phonetic: '/ˈmeɪdʒər ɪn/', meaning: 'chuyên ngành', example: 'He majored in computer engineering.' }
-                ]
-            },
-            {
-                id: 'edu-6',
-                title: 'Bài 6: Tính từ mô tả học tập & người học',
-                words: [
-                    { word: 'proficient', phonetic: '/prəˈfɪʃənt/', meaning: 'thành thạo', example: 'She is proficient in two foreign languages.' },
-                    { word: 'gifted', phonetic: '/ˈɡɪftɪd/', meaning: 'tài năng', example: 'The program supports gifted young musicians.' },
-                    { word: 'numerate', phonetic: '/ˈnjuːmərət/', meaning: 'có năng lực tính toán', example: 'Finance roles require numerate graduates.' },
-                    { word: 'intensive', phonetic: '/ɪnˈtensɪv/', meaning: 'chuyên sâu / căng thẳng', example: 'An intensive course covers a month in two weeks.' },
-                    { word: 'affordable', phonetic: '/əˈfɔːdəbl/', meaning: 'có thể chi trả', example: 'Affordable textbooks ease family budgets.' },
-                    { word: 'demanding', phonetic: '/dɪˈmɑːndɪŋ/', meaning: 'đòi hỏi cao', example: 'Law school is intellectually demanding.' },
-                    { word: 'rigorous', phonetic: '/ˈrɪɡərəs/', meaning: 'nghiêm ngặt', example: 'The experiment followed rigorous standards.' },
-                    { word: 'interactive', phonetic: '/ˌɪntərˈæktɪv/', meaning: 'tương tác', example: 'Interactive quizzes keep learners engaged.' },
-                    { word: 'well-rounded', phonetic: '/ˌwel ˈraʊndɪd/', meaning: 'toàn diện', example: 'Sports and arts help build well-rounded students.' },
-                    { word: 'motivated', phonetic: '/ˈməʊtɪveɪtɪd/', meaning: 'có động lực', example: 'Motivated learners set clear weekly goals.' },
-                    { word: 'selective', phonetic: '/səˈlektɪv/', meaning: 'chọn lọc', example: 'Admission to the academy is highly selective.' },
-                    { word: 'literate', phonetic: '/ˈlɪtərət/', meaning: 'biết chữ', example: 'Basic digital skills make citizens more literate.' },
-                    { word: 'disruptive', phonetic: '/dɪsˈrʌptɪv/', meaning: 'gây rối', example: 'Disruptive behavior slows down the lesson.' },
-                    { word: 'hands-on', phonetic: '/ˌhændz ˈɒn/', meaning: 'thực hành', example: 'Hands-on workshops reinforce theory.' },
-                    { word: 'competent', phonetic: '/ˈkɒmpɪtənt/', meaning: 'có năng lực', example: 'She is a competent public speaker.' },
-                    { word: 'prestigious', phonetic: '/preˈstɪdʒəs/', meaning: 'danh giá', example: 'He received a grant from a prestigious institute.' },
-                    { word: 'attentive', phonetic: '/əˈtentɪv/', meaning: 'chú ý', example: 'Attentive listeners catch subtle cues.' },
-                    { word: 'academic', phonetic: '/ˌækəˈdemɪk/', meaning: 'học thuật', example: 'Academic journals require formal citations.' },
-                    { word: 'accessible', phonetic: '/əkˈsesəbl/', meaning: 'dễ tiếp cận', example: 'Captions make lectures accessible to everyone.' },
-                    { word: 'articulate', phonetic: '/ɑːˈtɪkjələt/', meaning: 'diễn đạt rõ ràng', example: 'She is articulate during Q&A sessions.' }
-                ]
-            },
-            {
-                id: 'edu-7',
-                title: 'Bài 7: Phrasal verbs trong học tập',
-                words: [
-                    { word: 'write up', phonetic: '/raɪt ʌp/', meaning: 'viết báo cáo hoàn chỉnh', example: 'Please write up your findings by Friday.' },
-                    { word: 'look up', phonetic: '/lʊk ʌp/', meaning: 'tra cứu / tìm kiếm', example: 'Look up unfamiliar idioms in a dictionary.' },
-                    { word: 'keep up with', phonetic: '/kiːp ʌp wɪð/', meaning: 'theo kịp', example: 'Review notes daily to keep up with lectures.' },
-                    { word: 'hand out', phonetic: '/hænd aʊt/', meaning: 'phát tài liệu', example: 'The lecturer handed out practice sheets.' },
-                    { word: 'read up on', phonetic: '/riːd ʌp ɒn/', meaning: 'đọc tìm hiểu thêm về', example: 'Read up on the topic before the seminar.' },
-                    { word: 'sign up', phonetic: '/saɪn ʌp/', meaning: 'đăng ký', example: 'Sign up for the speaking club this week.' },
-                    { word: 'literacy', phonetic: '/ˈlɪt.rə.si/', meaning: 'khả năng đọc viết', example: 'Digital literacy is essential for modern students.' },
-                    { word: 'catch up with', phonetic: '/kætʃ ʌp wɪð/', meaning: 'bắt kịp với', example: 'She borrowed slides to catch up with the class.' },
-                    { word: 'fall behind', phonetic: '/fɔːl bɪˈhaɪnd/', meaning: 'tụt hậu', example: 'Missing too many labs makes you fall behind.' },
-                    { word: 'work out', phonetic: '/wɜːk aʊt/', meaning: 'tính toán / tìm ra lời giải', example: 'We worked out the formula together.' },
-                    { word: 'carry out', phonetic: '/ˈkæri aʊt/', meaning: 'tiến hành', example: 'The team carried out a survey of 200 students.' },
-                    { word: 'sum up', phonetic: '/sʌm ʌp/', meaning: 'tóm tắt', example: 'Can you sum up the main argument in one sentence?' },
-                    { word: 'settle in', phonetic: '/ˈsetl ɪn/', meaning: 'ổn định / làm quen', example: 'Freshers need a few weeks to settle in.' },
-                    { word: 'get to grips with', phonetic: '/ɡet tuː ɡrɪps wɪð/', meaning: 'nắm bắt / làm quen', example: 'It takes time to get to grips with statistics.' },
-                    { word: 'go over', phonetic: '/ɡəʊ ˈəʊvə/', meaning: 'xem lại / rà soát', example: 'Let us go over the homework answers.' },
-                    { word: 'hand in', phonetic: '/hænd ɪn/', meaning: 'nộp bài', example: 'Remember to hand in your essay on time.' },
-                    { word: 'brush up on', phonetic: '/brʌʃ ʌp ɒn/', meaning: 'ôn lại', example: 'I need to brush up on phrasal verbs.' },
-                    { word: 'drop behind', phonetic: '/drɒp bɪˈhaɪnd/', meaning: 'tụt lại phía sau', example: 'Extra office hours help students not drop behind.' },
-                    { word: 'point out', phonetic: '/pɔɪnt aʊt/', meaning: 'chỉ ra', example: 'The tutor pointed out a logical flaw.' },
-                    { word: 'numeracy', phonetic: '/ˈnjuːmərəsi/', meaning: 'khả năng tính toán', example: 'Numeracy supports science and economics.' },
-                    { word: 'drop out of', phonetic: '/drɒp aʊt ɒv/', meaning: 'bỏ học', example: 'He dropped out of the course last term.' },
-                    { word: 'take up', phonetic: '/teɪk ʌp/', meaning: 'bắt đầu theo đuổi / đảm nhận', example: 'She took up academic debating this year.' }
-                ]
-            },
-            {
-                id: 'edu-8',
-                title: 'Bài 8: Thuật ngữ đại học & nghiên cứu',
-                words: [
-                    { word: 'tutorial', phonetic: '/tjuːˈtɔːriəl/', meaning: 'buổi hướng dẫn / phụ đạo', example: 'Small tutorials clarify lecture slides.' },
-                    { word: 'attendance', phonetic: '/əˈtendəns/', meaning: 'sự tham dự / điểm danh', example: 'Attendance is recorded at every seminar.' },
-                    { word: 'enrolment', phonetic: '/ɪnˈrəʊlmənt/', meaning: 'sự đăng ký nhập học', example: 'Enrolment closes at the end of August.' },
-                    { word: 'semester', phonetic: '/sɪˈmestə/', meaning: 'học kỳ', example: 'We study five subjects per semester.' },
-                    { word: 'citation', phonetic: '/saɪˈteɪʃən/', meaning: 'trích dẫn', example: 'Every claim needs an accurate citation.' },
-                    { word: 'aptitude', phonetic: '/ˈæptɪtjuːd/', meaning: 'năng khiếu', example: 'The test measures verbal and spatial aptitude.' },
-                    { word: 'internship', phonetic: '/ˈɪntɜːnʃɪp/', meaning: 'kỳ thực tập', example: 'Her summer internship led to a job offer.' },
-                    { word: 'bibliography', phonetic: '/ˌbɪbliˈɒɡrəfi/', meaning: 'thư mục tài liệu tham khảo', example: 'Format the bibliography in APA style.' },
-                    { word: 'apprenticeship', phonetic: '/əˈprentɪʃɪp/', meaning: 'học nghề', example: 'An apprenticeship combines paid work and study.' },
-                    { word: 'faculty', phonetic: '/ˈfækəlti/', meaning: 'khoa / đội ngũ giảng viên', example: 'The faculty of engineering hosts open lectures.' },
-                    { word: 'motivation', phonetic: '/ˌməʊtɪˈveɪʃən/', meaning: 'động lực', example: 'Intrinsic motivation sustains long-term study.' },
-                    { word: 'discipline', phonetic: '/ˈdɪsəplɪn/', meaning: 'kỷ luật / ngành học', example: 'Self-discipline is the key to effective learning.' },
-                    { word: 'qualification', phonetic: '/ˌkwɒlɪfɪˈkeɪʃən/', meaning: 'bằng cấp / trình độ chuyên môn', example: 'A teaching qualification is required.' },
-                    { word: 'thesis', phonetic: '/ˈθiːsɪs/', meaning: 'luận văn', example: 'She defended her master thesis last week.' },
-                    { word: 'plagiarism', phonetic: '/ˈpleɪdʒərɪzəm/', meaning: 'đạo văn', example: 'Software checks papers for plagiarism.' },
-                    { word: 'cohort', phonetic: '/ˈkəʊhɔːt/', meaning: 'nhóm sinh viên cùng khóa', example: 'This cohort started in autumn 2026.' },
-                    { word: 'truancy', phonetic: '/ˈtruːənsi/', meaning: 'trốn học', example: 'Schools track truancy to help at-risk youth.' },
-                    { word: 'lecture', phonetic: '/ˈlektʃə/', meaning: 'bài giảng', example: 'The morning lecture is in Hall B.' },
-                    { word: 'workshop', phonetic: '/ˈwɜːkʃɒp/', meaning: 'buổi hội thảo thực hành', example: 'We joined a resume-writing workshop.' },
-                    { word: 'attainment', phonetic: '/əˈteɪnmənt/', meaning: 'sự đạt được / trình độ đạt được', example: 'Early support boosts educational attainment.' },
-                    { word: 'aspiration', phonetic: '/ˌæspəˈreɪʃən/', meaning: 'khát vọng', example: 'Clear aspirations guide subject choices.' }
-                ]
-            },
-            {
-                id: 'edu-9',
-                title: 'Bài 9: Mô hình & bối cảnh giáo dục',
-                words: [
-                    { word: 'open day', phonetic: '/ˈəʊpən deɪ/', meaning: 'ngày mở cửa tham quan trường', example: 'Families toured the campus on open day.' },
-                    { word: 'field trip', phonetic: '/fiːld trɪp/', meaning: 'chuyến đi thực địa', example: 'Biology students went on a coastal field trip.' },
-                    { word: 'academic integrity', phonetic: '/ˌækəˈdemɪk ɪnˈteɡrəti/', meaning: 'tính liêm chính học thuật', example: 'Honesty in exams protects academic integrity.' },
-                    { word: 'academic pressure', phonetic: '/ˌækəˈdemɪk ˈpreʃə/', meaning: 'áp lực học tập', example: 'Counselors help students cope with academic pressure.' },
-                    { word: 'gap year', phonetic: '/ɡæp jɪə/', meaning: 'năm nghỉ giữa PT và ĐH', example: 'He volunteered abroad during his gap year.' },
-                    { word: 'school leaver', phonetic: '/skuːl ˈliːvə/', meaning: 'học sinh vừa tốt nghiệp PT', example: 'Career fairs support school leavers.' },
-                    { word: 'home schooling', phonetic: '/həʊm ˈskuːlɪŋ/', meaning: 'học tại nhà', example: 'Home schooling allows flexible pacing.' },
-                    { word: 'learning environment', phonetic: '/ˈlɜːnɪŋ ɪnˈvaɪrənmənt/', meaning: 'môi trường học tập', example: 'A quiet library creates a good learning environment.' },
-                    { word: 'growth mindset', phonetic: '/ɡrəʊθ ˈmaɪndset/', meaning: 'tư duy phát triển', example: 'A growth mindset views mistakes as feedback.' },
-                    { word: 'blended learning', phonetic: '/ˈblendɪd ˈlɜːnɪŋ/', meaning: 'học tập kết hợp', example: 'Blended learning mixes online videos and classes.' },
-                    { word: 'prospectus', phonetic: '/prəˈspektəs/', meaning: 'cẩm nang tuyển sinh', example: 'The prospectus outlines tuition and courses.' },
-                    { word: 'digital literacy', phonetic: '/ˈdɪdʒɪtl ˈlɪtərəsi/', meaning: 'năng lực số', example: 'Digital literacy is vital for modern jobs.' },
-                    { word: 'league table', phonetic: '/liːɡ ˈteɪbl/', meaning: 'bảng xếp hạng trường', example: 'League tables compare university outcomes.' },
-                    { word: 'degree', phonetic: '/dɪˈɡriː/', meaning: 'bằng cấp đại học', example: 'She earned a bachelor degree in economics.' },
-                    { word: 'classroom management', phonetic: '/ˈklɑːsrʊm ˈmænɪdʒmənt/', meaning: 'quản lý lớp học', example: 'Strong classroom management builds respect.' },
-                    { word: 'catchment area', phonetic: '/ˈkætʃmənt ˈeəriə/', meaning: 'địa bàn tuyển sinh', example: 'Priority goes to families in the catchment area.' },
-                    { word: 'standardised testing', phonetic: '/ˈstændədaɪzd ˈtestɪŋ/', meaning: 'kiểm tra tiêu chuẩn hóa', example: 'Critics debate over-reliance on standardised testing.' },
-                    { word: 'teacher training', phonetic: '/ˈtiːtʃə ˈtreɪnɪŋ/', meaning: 'đào tạo giáo viên', example: 'Better teacher training raises classroom quality.' },
-                    { word: 'study abroad', phonetic: '/ˈstʌdi əˈbrɔːd/', meaning: 'du học', example: 'Studying abroad broadened her worldview.' },
-                    { word: 'streaming', phonetic: '/ˈstriːmɪŋ/', meaning: 'chia lớp theo trình độ', example: 'Streaming groups pupils by current ability.' },
-                    { word: 'teacher shortage', phonetic: '/ˈtiːtʃə ˈʃɔːtɪdʒ/', meaning: 'thiếu giáo viên', example: 'Rural districts face a teacher shortage.' },
-                    { word: 'learning difficulty', phonetic: '/ˈlɜːnɪŋ ˈdɪfɪkəlti/', meaning: 'khó khăn học tập', example: 'Early screening identifies learning difficulties.' },
-                    { word: 'student engagement', phonetic: '/ˈstjuːdənt ɪnˈɡeɪdʒmənt/', meaning: 'mức độ tham gia của người học', example: 'Projects boost student engagement.' },
-                    { word: 'pastoral care', phonetic: '/ˈpæstərəl keə/', meaning: 'hỗ trợ tinh thần cho sinh viên', example: 'Good pastoral care supports mental wellbeing.' },
-                    { word: 'attention span', phonetic: '/əˈtenʃən spæn/', meaning: 'thời gian tập trung chú ý', example: 'Short micro-lessons suit a limited attention span.' },
-                    { word: 'continuous assessment', phonetic: '/kənˈtɪnjuəs əˈsesmənt/', meaning: 'đánh giá thường xuyên', example: 'Continuous assessment rewards steady effort.' },
-                    { word: 'diploma', phonetic: '/dɪˈpləʊmə/', meaning: 'văn bằng / chứng chỉ', example: 'He completed a technical diploma.' },
-                    { word: 'parental involvement', phonetic: '/pəˈrentl ɪnˈvɒlvmənt/', meaning: 'sự tham gia của phụ huynh', example: 'Parental involvement encourages homework habits.' }
-                ]
-            },
-            {
-                id: 'edu-10',
-                title: 'Bài 10: Thành ngữ & cụm động từ học tập',
-                words: [
-                    { word: 'food for thought', phonetic: '/fuːd fə θɔːt/', meaning: 'điều đáng suy ngẫm', example: 'The documentary gave us food for thought.' },
-                    { word: 'be on the same page', phonetic: '/bi ɒn ðə seɪm peɪdʒ/', meaning: 'cùng chung quan điểm', example: 'Let us make sure we are on the same page.' },
-                    { word: 'hit the books', phonetic: '/hɪt ðə bʊks/', meaning: 'vùi đầu vào học', example: 'Finals start Monday, so I need to hit the books.' },
-                    { word: 'summarise', phonetic: '/ˈsʌməraɪz/', meaning: 'tóm tắt', example: 'Summarise each paragraph in one phrase.' },
-                    { word: 'cram', phonetic: '/kræm/', meaning: 'học dồn trước kỳ thi', example: 'Cramming the night before rarely works.' },
-                    { word: 'burn the midnight oil', phonetic: '/bɜːn ðə ˈmɪdnaɪt ɔɪl/', meaning: 'thức khuya học tập', example: 'She burned the midnight oil to finish the draft.' },
-                    { word: 'a crash course', phonetic: '/ə kræʃ kɔːs/', meaning: 'khóa học cấp tốc', example: 'I took a crash course in academic English.' },
-                    { word: 'pass with flying colours', phonetic: '/pɑːs wɪð ˈflaɪɪŋ ˈkʌləz/', meaning: 'đỗ với kết quả xuất sắc', example: 'He passed the IELTS exam with flying colours.' },
-                    { word: 'grade', phonetic: '/ɡreɪd/', meaning: 'điểm xếp loại', example: 'Her hard work earned a top grade.' },
-                    { word: 'expel', phonetic: '/ɪkˈspel/', meaning: 'đuổi học', example: 'Zero-tolerance rules can expel repeat offenders.' },
-                    { word: 'cover the syllabus', phonetic: '/ˈkʌvə ðə ˈsɪləbəs/', meaning: 'dạy hết nội dung chương trình', example: 'We covered the syllabus two weeks early.' },
-                    { word: 'cut corners', phonetic: '/kʌt ˈkɔːnəz/', meaning: 'làm ẩu, làm tắt', example: 'Do not cut corners on your citations.' },
-                    { word: 'a steep learning curve', phonetic: '/ə stiːp ˈlɜːnɪŋ kɜːv/', meaning: 'giai đoạn học rất nhiều trong thời gian ngắn', example: 'Coding has a steep learning curve at first.' },
-                    { word: 'exam pressure', phonetic: '/ɪɡˈzæm ˈpreʃə/', meaning: 'áp lực thi cử', example: 'Sleep helps manage exam pressure.' },
-                    { word: 'deliver a lecture', phonetic: '/dɪˈlɪvə ə ˈlektʃə/', meaning: 'thuyết trình / giảng bài', example: 'The professor delivered a lecture on ethics.' },
-                    { word: 'cite', phonetic: '/saɪt/', meaning: 'trích dẫn', example: 'Always cite primary sources accurately.' },
-                    { word: 'consolidate', phonetic: '/kənˈsɒlɪdeɪt/', meaning: 'củng cố kiến thức', example: 'Spaced repetition consolidates vocabulary.' },
-                    { word: 'student welfare', phonetic: '/ˈstjuːdənt ˈwelfeə/', meaning: 'đời sống và sức khỏe sinh viên', example: 'The union advocates for student welfare.' },
-                    { word: 'mark an essay', phonetic: '/mɑːk ən ˈeseɪ/', meaning: 'chấm điểm bài luận', example: 'It takes hours to mark an essay fairly.' },
-                    { word: 'annotate', phonetic: '/ˈænəʊteɪt/', meaning: 'ghi chú vào văn bản', example: 'Annotate key claims while reading articles.' },
-                    { word: 'invigilate', phonetic: '/ɪnˈvɪdʒɪleɪt/', meaning: 'trông thi', example: 'Staff invigilate the exam hall.' },
-                    { word: 'careers advice', phonetic: '/kəˈrɪəz ədˈvaɪs/', meaning: 'tư vấn nghề nghiệp', example: 'Book a session with careers advice.' },
-                    { word: 'learn something by heart', phonetic: '/lɜːn ˈsʌmθɪŋ baɪ hɑːt/', meaning: 'học thuộc lòng', example: 'Actors learn lines by heart.' },
-                    { word: 'revise', phonetic: '/rɪˈvaɪz/', meaning: 'ôn lại', example: 'Revise past papers before the test.' },
-                    { word: 'suspend', phonetic: '/səˈspend/', meaning: 'đình chỉ học', example: 'The board suspended him for a week.' },
-                    { word: 'think outside the box', phonetic: '/θɪŋk ˌaʊtsaɪd ðə ˈbɒks/', meaning: 'tư duy thoát khỏi lối mòn', example: 'Designers must think outside the box.' },
-                    { word: 'from scratch', phonetic: '/frɒm skrætʃ/', meaning: 'từ đầu, từ con số không', example: 'She built the study plan from scratch.' },
-                    { word: 'know something inside out', phonetic: '/nəʊ ˈsʌmθɪŋ ˌɪnsaɪd ˈaʊt/', meaning: 'thuộc như lòng bàn tay', example: 'He knows the syllabus inside out.' },
-                    { word: 'play truant', phonetic: '/pleɪ ˈtruːənt/', meaning: 'trốn học', example: 'Playing truant hurts final exam scores.' },
-                    { word: 'paraphrase', phonetic: '/ˈpærəfreɪz/', meaning: 'diễn đạt lại bằng lời khác', example: 'Paraphrase definitions in your own words.' },
-                    { word: 'put theory into practice', phonetic: '/pʊt ˈθɪəri ˈɪntuː ˈpræktɪs/', meaning: 'áp dụng lý thuyết vào thực tiễn', example: 'Internships let you put theory into practice.' },
-                    { word: 'sit an exam', phonetic: '/sɪt ən ɪɡˈzæm/', meaning: 'tham gia kỳ thi', example: 'Students sit exams in June.' },
-                    { word: 'learn the ropes', phonetic: '/lɜːn ðə rəʊps/', meaning: 'làm quen dần với công việc', example: 'New tutors take a week to learn the ropes.' },
-                    { word: 'skip', phonetic: '/skɪp/', meaning: 'bỏ qua / cúp học', example: 'Do not skip the listening warm-up.' },
-                    { word: 'mixed ability class', phonetic: '/mɪkst əˈbɪləti klɑːs/', meaning: 'lớp có nhiều trình độ khác nhau', example: 'Differentiated tasks fit a mixed ability class.' },
-                    { word: 'set homework', phonetic: '/set ˈhəʊmwɜːk/', meaning: 'giao bài tập về nhà', example: 'The teacher sets homework every Friday.' }
-                ]
-            }
+            { id: 'edu-1', title: 'Bài 1: School & Subjects', words: [
+                { word: 'curriculum', phonetic: '/kəˈrɪkjələm/', meaning: 'chương trình học', example: 'Mathematics is a core part of the curriculum.' },
+                { word: 'syllabus', phonetic: '/ˈsɪləbəs/', meaning: 'đề cương môn học', example: 'Please read the course syllabus before Monday.' },
+                { word: 'assignment', phonetic: '/əˈsaɪnmənt/', meaning: 'bài tập được giao', example: 'Our history assignment is due next week.' },
+                { word: 'literacy', phonetic: '/ˈlɪtərəsi/', meaning: 'khả năng đọc viết', example: 'Digital literacy is essential in modern jobs.' }
+            ]},
+            { id: 'edu-2', title: 'Bài 2: Exams & Assessment', words: [
+                { word: 'assessment', phonetic: '/əˈsesmənt/', meaning: 'sự đánh giá', example: 'Continuous assessment helps track student progress.' },
+                { word: 'deadline', phonetic: '/ˈdedlaɪn/', meaning: 'hạn chót', example: 'We must submit the essay before the deadline.' },
+                { word: 'cram', phonetic: '/kræm/', meaning: 'học nhồi nhét', example: 'Good time management prevents last-minute cramming.' },
+                { word: 'criteria', phonetic: '/kraɪˈtɪəriə/', meaning: 'tiêu chí chấm điểm', example: 'Fluency is one of the main speaking criteria.' }
+            ]},
+            { id: 'edu-3', title: 'Bài 3: Higher Education', words: [
+                { word: 'tuition', phonetic: '/tjuˈɪʃən/', meaning: 'học phí', example: 'University tuition fees have increased slightly.' },
+                { word: 'scholarship', phonetic: '/ˈskɒləʃɪp/', meaning: 'học bổng', example: 'She earned a merit-based scholarship.' },
+                { word: 'undergraduate', phonetic: '/ˌʌndəˈɡrædʒuət/', meaning: 'sinh viên đại học', example: 'He is a final-year undergraduate in computer science.' },
+                { word: 'thesis', phonetic: '/ˈθiːsɪs/', meaning: 'luận văn tốt nghiệp', example: 'She spent six months writing her thesis.' }
+            ]},
+            { id: 'edu-4', title: 'Bài 4: Learning Methods', words: [
+                { word: 'comprehension', phonetic: '/ˌkɒmprɪˈhenʃən/', meaning: 'khả năng đọc hiểu', example: 'Reading regularly improves your comprehension.' },
+                { word: 'retention', phonetic: '/rɪˈtenʃən/', meaning: 'sự ghi nhớ', example: 'Spaced repetition boosts vocabulary retention.' },
+                { word: 'interactive', phonetic: '/ˌɪntərˈæktɪv/', meaning: 'có tính tương tác', example: 'Interactive quizzes make studying more fun.' },
+                { word: 'autonomous', phonetic: '/ɔːˈtɒnəməs/', meaning: 'tự chủ, tự học', example: 'Autonomous learners set their own goals.' }
+            ]},
+            { id: 'edu-5', title: 'Bài 5: Critical Thinking', words: [
+                { word: 'evaluate', phonetic: '/ɪˈvæljueɪt/', meaning: 'đánh giá, xem xét', example: 'Students learn to evaluate different sources.' },
+                { word: 'perspective', phonetic: '/pəˈspektɪv/', meaning: 'góc nhìn, quan điểm', example: 'Group discussions broaden your perspective.' },
+                { word: 'hypothesis', phonetic: '/haɪˈpɒθəsɪs/', meaning: 'giả thuyết', example: 'We tested our hypothesis in the lab.' },
+                { word: 'coherent', phonetic: '/kəʊˈhɪərənt/', meaning: 'mạch lạc, rõ ràng', example: 'Write a coherent argument in your essay.' }
+            ]},
+            { id: 'edu-6', title: 'Bài 6: Classroom & Teaching', words: [
+                { word: 'mentor', phonetic: '/ˈmentɔːr/', meaning: 'người hướng dẫn', example: 'My mentor gave me helpful career advice.' },
+                { word: 'feedback', phonetic: '/ˈfiːdbæk/', meaning: 'phản hồi, nhận xét', example: 'Constructive feedback helps you improve quickly.' },
+                { word: 'pedagogy', phonetic: '/ˈpedəɡɒdʒi/', meaning: 'phương pháp sư phạm', example: 'Modern pedagogy focuses on active learning.' },
+                { word: 'engage', phonetic: '/ɪnˈɡeɪdʒ/', meaning: 'thu hút, tham gia', example: 'Visual aids help engage young learners.' }
+            ]},
+            { id: 'edu-7', title: 'Bài 7: Online Learning', words: [
+                { word: 'flexible', phonetic: '/ˈfleksəbl/', meaning: 'linh hoạt', example: 'Online courses offer a flexible schedule.' },
+                { word: 'accessible', phonetic: '/əkˈsesəbl/', meaning: 'dễ tiếp cận', example: 'Free resources make education more accessible.' },
+                { word: 'webinar', phonetic: '/ˈwebɪnɑːr/', meaning: 'hội thảo trực tuyến', example: 'I joined an IELTS writing webinar last night.' },
+                { word: 'distraction', phonetic: '/dɪˈstrækʃən/', meaning: 'sự xao nhãng', example: 'Turn off notifications to avoid distractions.' }
+            ]},
+            { id: 'edu-8', title: 'Bài 8: Skills & Career', words: [
+                { word: 'proficiency', phonetic: '/prəˈfɪʃənsi/', meaning: 'sự thành thạo', example: 'Language proficiency helps you work globally.' },
+                { word: 'versatile', phonetic: '/ˈvɜːsətaɪl/', meaning: 'đa năng, linh hoạt', example: 'Communication is a versatile skill.' },
+                { word: 'collaborate', phonetic: '/kəˈlæbəreɪt/', meaning: 'cộng tác', example: 'Teams collaborate better with clear roles.' },
+                { word: 'qualification', phonetic: '/ˌkwɒlɪfɪˈkeɪʃən/', meaning: 'bằng cấp, chứng chỉ', example: 'Teaching requires a formal qualification.' }
+            ]},
+            { id: 'edu-9', title: 'Bài 9: Research & Reading', words: [
+                { word: 'journal', phonetic: '/ˈdʒɜːnəl/', meaning: 'tạp chí học thuật', example: 'The study was published in a science journal.' },
+                { word: 'citation', phonetic: '/saɪˈteɪʃən/', meaning: 'trích dẫn nguồn', example: 'Always include a proper citation for quotes.' },
+                { word: 'summarize', phonetic: '/ˈsʌməraɪz/', meaning: 'tóm tắt', example: 'Summarize the main idea in two sentences.' },
+                { word: 'plagiarism', phonetic: '/ˈpleɪdʒərɪzəm/', meaning: 'đạo văn', example: 'Universities have strict rules against plagiarism.' }
+            ]},
+            { id: 'edu-10', title: 'Bài 10: Lifelong Learning', words: [
+                { word: 'lifelong', phonetic: '/ˈlaɪflɒŋ/', meaning: 'suốt đời', example: 'Lifelong learning keeps your mind sharp.' },
+                { word: 'curiosity', phonetic: '/ˌkjʊəriˈɒsəti/', meaning: 'sự tò mò, ham học hỏi', example: 'Curiosity drives scientific discovery.' },
+                { word: 'perseverance', phonetic: '/ˌpɜːsɪˈvɪərəns/', meaning: 'sự kiên trì', example: 'Mastering a language takes perseverance.' },
+                { word: 'adaptable', phonetic: '/əˈdæptəbl/', meaning: 'dễ thích nghi', example: 'Education helps students become adaptable.' }
+            ]}
         ];
 
         const IELTS_DECKS = [
-            { title: 'IELTS Band 7.0+ Academic', desc: 'Từ vựng học thuật thường gặp trong Task 1 & 2', count: 5 },
-            { title: 'IELTS Environment & Climate', desc: 'Biến đổi khí hậu, năng lượng tái tạo', count: 4 }
+            { title: 'IELTS Core Vocabulary (Starter)', desc: 'Các từ vựng nền tảng hay gặp trong Speaking & Writing', count: 5 }
         ];
 
         function safeJsonParse(raw, fallback) {
-            try { return JSON.parse(raw); } catch { return fallback; }
+            try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
         }
-
-        let vocabList = (() => {
-            const d = safeJsonParse(localStorage.getItem(STORAGE_KEY_EN), null);
-            return Array.isArray(d) && d.length ? d : [...DEFAULT_VOCAB_EN];
-        })();
-        let completedLessons = (() => {
-            const d = safeJsonParse(localStorage.getItem(STORAGE_KEY_COMPLETED), []);
-            return Array.isArray(d) ? d : [];
-        })();
-        let studyDays = (() => {
-            const d = safeJsonParse(localStorage.getItem(STORAGE_KEY_STUDY_DAYS), []);
-            return Array.isArray(d) ? d : [];
-        })();
-        let studyHistory = (() => {
-            const d = safeJsonParse(localStorage.getItem(STORAGE_KEY_STUDY_HISTORY), []);
-            return Array.isArray(d) ? d : [];
-        })();
-        let appSettings = Object.assign(
-            { audioAfterFlip: true, studyReminders: false, vocabWidget: false, appearance: 'light', textSize: 100, appLanguage: 'device' },
-            safeJsonParse(localStorage.getItem(STORAGE_KEY_SETTINGS), {}) || {}
-        );
-
-        let homeCurrentWord = null;
-        let streakViewDate = new Date();
-        let currentVocabFilter = 'all';
-        let activeLessonId = null, activeLessonWords = [], activeLessonIndex = 0;
-        let notifCurrentTab = 'all';
-
-        // ================= TIỆN ÍCH =================
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
         let toastTimer = null;
-        function showToast(message) {
+        function showToast(msg) {
             const el = document.getElementById('toast');
             if (!el) return;
-            el.textContent = String(message || '');
+            el.textContent = msg;
             el.classList.remove('opacity-0', 'translate-y-2');
-            el.classList.add('opacity-100', 'translate-y-0');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.remove('opacity-100', 'translate-y-0');
-                el.classList.add('opacity-0', 'translate-y-2');
-            }, 2200);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
         }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
         function setSyncStatus(text) {
             const el = document.getElementById('headerSyncStatus');
-            if (el) el.textContent = String(text || 'Chế độ máy cá nhân • Tự lưu');
+            if (el) el.textContent = text;
+        }
+        function speakText(text, rate = 1.0) {
+            try {
+                if (!('speechSynthesis' in window) || !text) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(String(text));
+                u.lang = 'en-US';
+                u.rate = rate;
+                window.speechSynthesis.speak(u);
+            } catch {}
         }
 
-        function speakText(text, rate = 1.0) {
-            if (!('speechSynthesis' in window) || !text) return;
+        let appSettings = Object.assign(
+            { audioAfterFlip: true, studyReminders: false, vocabWidget: false, appearance: 'light', textSize: 100, appLanguage: 'device' },
+            safeJsonParse(localStorage.getItem(STORAGE_KEY_SETTINGS), {})
+        );
+        let vocabList = safeJsonParse(localStorage.getItem(STORAGE_KEY_EN), null);
+        if (!Array.isArray(vocabList) || !vocabList.length) vocabList = [...DEFAULT_VOCAB_EN];
+        let completedLessons = safeJsonParse(localStorage.getItem(STORAGE_KEY_COMPLETED), []);
+        if (!Array.isArray(completedLessons)) completedLessons = [];
+        let studyDays = safeJsonParse(localStorage.getItem(STORAGE_KEY_STUDY_DAYS), []);
+        if (!Array.isArray(studyDays)) studyDays = [];
+        let studyHistory = safeJsonParse(localStorage.getItem(STORAGE_KEY_STUDY_HISTORY), []);
+        if (!Array.isArray(studyHistory)) studyHistory = [];
+        let userXp = Number(localStorage.getItem(STORAGE_KEY_XP) || 0);
+        if (!Number.isFinite(userXp) || userXp < 0) userXp = 0;
+
+        let activeLessonId = null;
+        let activeLessonWords = [];
+        let activeLessonIndex = 0;
+        let currentVocabFilter = 'all';
+        let notifCurrentTab = 'all';
+        let streakViewDate = new Date();
+        let homeCurrentWord = null;
+
+        function readAllAccounts() {
+            const primary = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_KEY), null);
+            const backup = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_BACKUP_KEY), null);
+            const pObj = (primary && typeof primary === 'object' && !Array.isArray(primary)) ? primary : {};
+            const bObj = (backup && typeof backup === 'object' && !Array.isArray(backup)) ? backup : {};
+            const merged = { ...bObj, ...pObj };
+            if (Object.keys(merged).length > 0) {
+                try {
+                    localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(merged));
+                    localStorage.setItem(LOCAL_ACCOUNTS_BACKUP_KEY, JSON.stringify(merged));
+                } catch {}
+            }
+            return merged;
+        }
+
+        function writeAllAccounts(accounts) {
+            const safeObj = (accounts && typeof accounts === 'object' && !Array.isArray(accounts)) ? accounts : {};
             try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(String(text));
-                utter.lang = 'en-US';
-                utter.rate = Number(rate) || 1.0;
-                window.speechSynthesis.speak(utter);
+                const raw = JSON.stringify(safeObj);
+                localStorage.setItem(LOCAL_ACCOUNTS_KEY, raw);
+                localStorage.setItem(LOCAL_ACCOUNTS_BACKUP_KEY, raw);
             } catch {}
         }
 
@@ -1333,15 +1212,16 @@
         function scheduleCloudSync() {
             const session = safeJsonParse(localStorage.getItem(LOCAL_SESSION_KEY), null);
             if (session?.email) {
-                const accounts = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_KEY), {});
+                const accounts = readAllAccounts();
                 if (accounts && accounts[session.email]) {
                     accounts[session.email].snapshot = {
                         vocabList, completedLessons, studyDays, studyHistory, appSettings,
+                        xp: userXp,
                         streak: Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0),
                         lastStreakDate: localStorage.getItem(STORAGE_KEY_LAST_STREAK_DATE) || '',
                         updatedAt: Date.now()
                     };
-                    try { localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts)); } catch {}
+                    writeAllAccounts(accounts);
                     setSyncStatus(`Đã lưu máy • ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`);
                 }
             }
@@ -1354,6 +1234,7 @@
                 localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify(completedLessons));
                 localStorage.setItem(STORAGE_KEY_STUDY_DAYS, JSON.stringify(studyDays));
                 localStorage.setItem(STORAGE_KEY_STUDY_HISTORY, JSON.stringify(studyHistory));
+                localStorage.setItem(STORAGE_KEY_XP, String(userXp));
                 localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
                 localStorage.setItem(STORAGE_KEY_DARK, document.documentElement.classList.contains('dark') ? '1' : '0');
                 if (syncCloud) scheduleCloudSync();
@@ -1419,12 +1300,105 @@
 
         function applyAppLanguage() {
             const isEn = resolveEffectiveLanguage() === 'en';
-            const setText = (id, vi, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : vi; };
+            const setText = (id, vi, en) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = isEn ? en : vi;
+            };
+            const setHtml = (id, vi, en) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = isEn ? en : vi;
+            };
+
+            // Thanh điều hướng dưới cùng
             setText('navLabel-home', 'Trang chủ', 'Home');
             setText('navLabel-roadmap', 'Lộ trình', 'Roadmap');
             setText('navLabel-vocab', 'My Cards', 'My Cards');
             setText('navLabel-tools', 'Công cụ', 'Tools');
             setText('navLabel-profile', 'Hồ sơ', 'Profile');
+
+            // Trang chủ
+            setText('homeGreetingSub', 'Chào mừng trở lại 👋', 'Welcome back 👋');
+            setText('homeGreetingTitle', 'Sẵn sàng học tiếng Anh chưa?', 'Ready to learn English?');
+            setText('homeLblStatTotal', 'Tổng thẻ', 'Total cards');
+            setText('homeLblStatMastered', 'Đã thuộc', 'Mastered');
+            setText('homeLblStatLessons', 'Bài học', 'Lessons');
+            setHtml('homeWotdBadge', '<i class="fa-solid fa-sparkles"></i> Từ vựng hôm nay', '<i class="fa-solid fa-sparkles"></i> Word of the day');
+            setText('homeLblShuffle', 'Đổi từ', 'Shuffle');
+            setHtml('homeLblPlayGame', '<i class="fa-solid fa-gamepad text-indigo-500"></i> Chơi Game', '<i class="fa-solid fa-gamepad text-indigo-500"></i> Play Games');
+            setText('homeLblPlaySub', '4 Mini-game', '4 Mini-games');
+            setText('homeGameQuiz', 'Chọn đáp án đúng', 'Multiple Choice');
+            setText('homeGameMatch', 'Ghép cặp từ', 'Match Pairs');
+            setText('homeGameScramble', 'Sắp xếp chữ cái', 'Word Scramble');
+            setText('homeGameTf', 'Đúng hay Sai', 'True or False');
+            setText('homeLblContinue', 'Tiếp tục học', 'Continue learning');
+
+            // My Cards
+            setText('myCardsTitle', 'My Cards', 'My Cards');
+            setText('myCardsSubtitle', 'Thêm và quản lý các từ vựng của riêng bạn', 'Add and manage your own vocabulary cards');
+            setHtml('myCardsAddLabel', '<i class="fa-solid fa-circle-plus mr-2"></i> Thêm thẻ từ vựng mới', '<i class="fa-solid fa-circle-plus mr-2"></i> Add new flashcard');
+            setText('filterAll', 'Tất cả', 'All');
+            setText('filterUnmastered', 'Cần ôn', 'To review');
+            setText('filterMastered', 'Đã thuộc', 'Mastered');
+
+            // Hồ sơ & Cài đặt
+            setText('lblProfileAccManageTitle', 'Quản lý tài khoản', 'Account management');
+            setText('lblProfileStreakTitle', 'Chuỗi ngày học', 'Learning streak');
+            const curStreakVal = Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0);
+            const streakSubEl = document.getElementById('lblProfileStreakSub');
+            if (streakSubEl) {
+                streakSubEl.innerHTML = isEn
+                    ? `<span id="profileStreakCount">${curStreakVal}</span> day streak • View calendar`
+                    : `<span id="profileStreakCount">${curStreakVal}</span> ngày liên tiếp • Xem lịch học`;
+            }
+            setText('lblAudioTitle', 'Âm thanh', 'Audio');
+            setText('lblAudioDesc', 'Tự đọc từ khi lật mặt sau Flashcard', 'Auto-pronounce when flipping flashcards');
+            setText('lblNotifTitle', 'Thông báo', 'Notifications');
+            setText('lblNotifDesc', 'Nhắc nhở học tập', 'Study reminders');
+            setText('lblWidgetTitle', 'Tiện ích từ vựng', 'Vocabulary widget');
+            setText('lblWidgetDesc', 'Hiển thị thẻ từ vựng nhanh trong ứng dụng', 'Show quick vocabulary card inside the app');
+            setText('lblAppearanceSub', 'Giao diện', 'Appearance');
+            setText('lblTextSizeSub', 'Cỡ chữ', 'Text size');
+            setText('lblAppLangTitle', 'Ngôn ngữ ứng dụng', 'App language');
+            setText('lblLangDevice', 'Theo ngôn ngữ thiết bị', 'Use device language');
+
+            // Header & Modal
+            setText('notifModalTitle', 'Thông báo', 'Notifications');
+            setText('streakModalTitle', 'Chuỗi ngày học', 'Learning streak');
+            setText('streakHeroDesc', 'Hoàn thành một lượt học hôm nay để giữ chuỗi ngày học.', 'Complete a study session today to keep your streak.');
+            setText('streakCardTitle', 'Ngày đã học', 'Study days');
+            setText('streakLegendStudied', 'Đã học', 'Studied');
+            setText('streakLegendToday', 'Hôm nay', 'Today');
+            setText('textSizePreview', 'Học tiếng Anh mỗi ngày giúp bạn tự tin hơn.', 'Learning English every day builds confidence.');
+
+            // Màn hình Quản lý tài khoản
+            setText('accManageModalTitle', 'Quản lý tài khoản', 'Account management');
+            setText('accManageSecTitle', 'Bảo mật & thông tin cá nhân', 'Security & personal info');
+            setText('accManageSecDesc', 'Nhập đúng mật khẩu hiện tại để thay đổi SĐT, email hoặc mật khẩu.', 'Enter your current password to update phone, email, or password.');
+            setText('accLblPhone', '1. Số điện thoại', '1. Phone number');
+            setText('accNeedPass1', 'Cần mật khẩu', 'Password required');
+            setText('accBtnSavePhone', 'Lưu số điện thoại', 'Save phone number');
+            setText('accLblEmail', '2. Thay đổi email', '2. Change email');
+            setText('accNeedPass2', 'Cần mật khẩu', 'Password required');
+            setText('accBtnSaveEmail', 'Đổi email', 'Update email');
+            setText('accLblPass', '3. Mật khẩu', '3. Password');
+            setText('accPassHint', 'Từ 6 ký tự', 'Min 6 chars');
+            setText('accBtnSavePass', 'Đổi mật khẩu', 'Update password');
+            setText('accLblRegisteredList', '4. Tài khoản đã tạo trên máy', '4. Registered accounts on device');
+
+            // Nút đăng nhập trên header (nếu chưa đăng nhập)
+            const session = safeJsonParse(localStorage.getItem(LOCAL_SESSION_KEY), null);
+            if (!session?.email) {
+                const headerBtn = document.getElementById('headerAuthBtn');
+                if (headerBtn) {
+                    headerBtn.innerHTML = `<i class="fa-regular fa-user text-sm"></i><span class="hidden sm:inline">${isEn ? 'Sign in' : 'Đăng nhập'}</span>`;
+                }
+            }
+            syncAccountManagementUI(session);
+            if (document.getElementById('streakModal') && !document.getElementById('streakModal').classList.contains('hidden')) {
+                renderStreakCalendar();
+            }
+            renderTreeProgressCard();
+
             document.documentElement.lang = isEn ? 'en' : 'vi';
         }
 
@@ -1539,127 +1513,13 @@
                     : `<div class="h-12 rounded-2xl ${isToday ? 'bg-[#e6f0f8] dark:bg-slate-700/80 border-2 border-[#1b4f72] dark:border-sky-400' : 'bg-[#e6f0f8] dark:bg-slate-700/50'} text-[#0f3d5e] dark:text-slate-200 flex items-center justify-center"><span class="text-xs font-bold">${d}</span></div>`;
             }
             grid.innerHTML = html;
-            if (countEl) countEl.textContent = `${studied} study ${studied === 1 ? 'day' : 'days'} this month`;
+            const isEn = resolveEffectiveLanguage() === 'en';
+            if (countEl) countEl.textContent = isEn ? `${studied} study ${studied === 1 ? 'day' : 'days'} this month` : `${studied} ngày học trong tháng này`;
             const curStreak = Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0);
-            if (heroTitle) heroTitle.textContent = curStreak > 0 ? `${curStreak} day learning streak!` : 'Start your learning streak';
-        }
-
-        // ================= HOME & TABS =================
-        function refreshHomeWordOfTheDay() {
-            const eduPool = EDUCATION_LESSONS.flatMap(l => l.words);
-            const pool = eduPool.length ? eduPool : DEFAULT_VOCAB_EN;
-            homeCurrentWord = pool[Math.floor(Math.random() * pool.length)];
-            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ''; };
-            setText('homeWotdWord', homeCurrentWord.word);
-            setText('homeWotdPhonetic', homeCurrentWord.phonetic);
-            setText('homeWotdMeaning', homeCurrentWord.meaning);
-            setText('homeWotdExample', homeCurrentWord.example);
-        }
-        function speakHomeWord() { if (homeCurrentWord?.word) speakText(homeCurrentWord.word); }
-        function updateHomeUI() {
-            const streak = Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0);
-            const done = EDUCATION_LESSONS.filter(l => completedLessons.includes(l.id)).length;
-            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            setText('homeStreakCount', streak);
-            setText('homeStatTotal', vocabList.length);
-            setText('homeStatMastered', vocabList.filter(v => v.mastered).length);
-            setText('homeStatLessons', `${done}/${EDUCATION_LESSONS.length}`);
-            updateStreakUI(streak);
-            if (!homeCurrentWord) refreshHomeWordOfTheDay();
-        }
-        function switchTab(tabName) {
-            ['home', 'games', 'roadmap', 'quiz', 'vocab', 'tools', 'profile'].forEach(t => {
-                document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tabName);
-                const nav = document.getElementById('nav-' + t);
-                if (nav) {
-                    nav.className = t === tabName
-                        ? 'flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-900/30 transition'
-                        : 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition';
-                }
-            });
-            if (tabName === 'home') updateHomeUI();
-            if (tabName === 'vocab') renderVocabList();
-            if (tabName === 'roadmap') { updateRoadmapProgressUI(); renderIeltsCards(); }
-            if (tabName === 'profile') applySettingsUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ================= MINI-GAMES =================
-        let selectedGameType = null, selectedGamePool = [];
-        function getGamePool() { return selectedGamePool.length >= 4 ? selectedGamePool : (vocabList.length >= 4 ? vocabList : DEFAULT_VOCAB_EN); }
-        function openGame(type) {
-            selectedGameType = type;
-            switchTab('games');
-            ['match', 'scramble', 'tf'].forEach(g => document.getElementById('game-' + g)?.classList.add('hidden'));
-            renderGameTopicSelector();
-        }
-        function renderGameTopicSelector() {
-            const sel = document.getElementById('game-deck-selector'), list = document.getElementById('gameDeckList');
-            if (!sel || !list) return;
-            document.getElementById('gameDeckBackBtn')?.classList.add('hidden');
-            list.innerHTML = `
-                <button type="button" onclick="startSelectedGameWithDeck(vocabList.length>=4?vocabList:DEFAULT_VOCAB_EN,'My Cards')" class="w-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 rounded-2xl p-4 flex items-center justify-between">
-                    <div><h4 class="font-bold text-sm">My Cards (Từ vựng cá nhân)</h4><p class="text-xs text-slate-500">${vocabList.length} từ</p></div>
-                    <i class="fa-solid fa-play text-indigo-500 text-xs"></i>
-                </button>
-                <button type="button" onclick="openGameTopicLessons()" class="w-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 rounded-2xl p-4 flex items-center justify-between">
-                    <div><h4 class="font-bold text-sm">Education & Learning</h4><p class="text-xs text-slate-500">${EDUCATION_LESSONS.length} bài học • Chạm để chọn bài</p></div>
-                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
-                </button>`;
-            sel.classList.remove('hidden');
-        }
-        function openGameTopicLessons() {
-            document.getElementById('gameDeckBackBtn')?.classList.remove('hidden');
-            document.getElementById('gameDeckList').innerHTML = EDUCATION_LESSONS.map((l, i) => `
-                <button type="button" onclick="selectGameLesson(${i})" class="w-full text-left bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 rounded-2xl p-4 flex items-center justify-between">
-                    <div><h4 class="font-bold text-sm">${escapeHtml(l.title)}</h4><p class="text-xs text-slate-500">${l.words.length} từ vựng</p></div>
-                    <i class="fa-solid fa-play text-indigo-500 text-xs"></i>
-                </button>`).join('');
-        }
-        function selectGameLesson(idx) {
-            const l = EDUCATION_LESSONS[idx];
-            if (!l) return;
-            const merged = [...l.words.map((w, i) => ({ id: `${l.id}_${i}`, ...w })), ...DEFAULT_VOCAB_EN];
-            startSelectedGameWithDeck(merged, l.title);
-        }
-        function startSelectedGameWithDeck(words, label) {
-            selectedGamePool = words;
-            document.getElementById('game-deck-selector')?.classList.add('hidden');
-            showToast(`Đã chọn: ${label}`);
-            if (selectedGameType === 'quiz') { switchTab('quiz'); startQuiz(); return; }
-            ['match', 'scramble', 'tf'].forEach(g => document.getElementById('game-' + g)?.classList.toggle('hidden', g !== selectedGameType));
-            if (selectedGameType === 'match') startMatchGame();
-            if (selectedGameType === 'scramble') startScrambleGame();
-            if (selectedGameType === 'tf') startTfGame();
-        }
-
-        let matchSelected = null, matchPairsDone = 0, matchTotalPairs = 5;
-        function startMatchGame() {
-            const pool = [...getGamePool()].sort(() => Math.random() - 0.5).slice(0, 5);
-            matchTotalPairs = pool.length; matchPairsDone = 0; matchSelected = null;
-            document.getElementById('matchScoreBadge').textContent = `0 / ${matchTotalPairs}`;
-            document.getElementById('matchDoneBox')?.classList.add('hidden');
-            const en = pool.map((x, i) => ({ pair: i, text: x.word, type: 'en' })).sort(() => Math.random() - 0.5);
-            const vi = pool.map((x, i) => ({ pair: i, text: x.meaning, type: 'vi' })).sort(() => Math.random() - 0.5);
-            document.getElementById('matchGrid').innerHTML = en.map((e, i) => `
-                <button type="button" data-pair="${e.pair}" data-type="en" onclick="selectMatchCard(this)" class="p-3 rounded-2xl min-h-[60px] text-xs font-extrabold border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-900/20 flex items-center justify-center text-center">${escapeHtml(e.text)}</button>
-                <button type="button" data-pair="${vi[i].pair}" data-type="vi" onclick="selectMatchCard(this)" class="p-3 rounded-2xl min-h-[60px] text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-center">${escapeHtml(vi[i].text)}</button>
-            `).join('');
-        }
-        function selectMatchCard(btn) {
-            if (btn.disabled) return;
-            if (!matchSelected) { matchSelected = btn; btn.classList.add('ring-2', 'ring-indigo-500'); return; }
-            if (matchSelected === btn) { btn.classList.remove('ring-2', 'ring-indigo-500'); matchSelected = null; return; }
-            const first = matchSelected; matchSelected = null;
-            if (first.dataset.pair === btn.dataset.pair && first.dataset.type !== btn.dataset.type) {
-                [first, btn].forEach(el => { el.disabled = true; el.className = 'p-3 rounded-2xl min-h-[60px] text-xs font-bold border border-emerald-400 bg-emerald-50 text-emerald-700 opacity-70'; });
-                matchPairsDone++;
-                document.getElementById('matchScoreBadge').textContent = `${matchPairsDone} / ${matchTotalPairs}`;
-                if (matchPairsDone === matchTotalPairs) { document.getElementById('matchDoneBox')?.classList.remove('hidden'); bumpStreak('Ghép cặp từ'); }
-            } else {
-                first.classList.remove('ring-2', 'ring-indigo-500');
-                [first, btn].forEach(el => el.classList.add('ring-2', 'ring-rose-500'));
-                setTimeout(() => [first, btn].forEach(el => el.classList.remove('ring-2', 'ring-rose-500')), 450);
+            if (heroTitle) {
+                heroTitle.textContent = curStreak > 0
+                    ? (isEn ? `${curStreak} day learning streak!` : `Chuỗi ${curStreak} ngày học liên tiếp!`)
+                    : (isEn ? 'Start your learning streak' : 'Bắt đầu chuỗi ngày học của bạn');
             }
         }
 
@@ -1800,11 +1660,20 @@
         function nextRoadmapCard() {
             if (activeLessonIndex < activeLessonWords.length - 1) { activeLessonIndex++; renderRoadmapFlashcard(); }
             else {
-                if (activeLessonId && !String(activeLessonId).startsWith('ielts-') && !completedLessons.includes(activeLessonId)) {
-                    completedLessons.push(activeLessonId);
+                let gainedXp = 0;
+                if (activeLessonId && !String(activeLessonId).startsWith('ielts-')) {
+                    if (!completedLessons.includes(activeLessonId)) {
+                        completedLessons.push(activeLessonId);
+                        gainedXp = XP_PER_LESSON;
+                    } else {
+                        gainedXp = 25;
+                    }
+                } else {
+                    gainedXp = 50;
                 }
+                addUserXp(gainedXp, `Hoàn thành bài học (${activeLessonId || 'IELTS'})`);
                 bumpStreak(`Hoàn thành ${activeLessonId}`);
-                showToast('Hoàn thành bài học 🎉');
+                showToast(`Hoàn thành bài học +${gainedXp} XP 🎉`);
                 exitLessonFlashcard();
                 updateRoadmapProgressUI();
                 updateHomeUI();
@@ -1926,8 +1795,183 @@
         }
         function speakQuizWord() { if (quizQuestions[quizIndex]) speakText(quizQuestions[quizIndex].word); }
 
-        function openTool(id) { document.getElementById('tools-hub')?.classList.add('hidden'); document.getElementById('tool-active-wrapper')?.classList.remove('hidden'); document.getElementById('tool-dict')?.classList.toggle('hidden', id !== 'dict'); }
-        function backToToolsHub() { document.getElementById('tool-active-wrapper')?.classList.add('hidden'); document.getElementById('tools-hub')?.classList.remove('hidden'); }
+        function openTool(id) {
+            document.getElementById('tools-hub')?.classList.add('hidden');
+            document.getElementById('tool-active-wrapper')?.classList.remove('hidden');
+            ['dict', 'ipa', 'speaking', 'dictation', 'writing'].forEach(t => document.getElementById('tool-' + t)?.classList.toggle('hidden', t !== id));
+            if (id === 'ipa') renderIpaChart();
+            if (id === 'speaking' && !speakingCurrentPrompt) nextSpeakingPrompt();
+            if (id === 'dictation' && !dictationCurrentText) nextDictationItem();
+        }
+        function backToToolsHub() {
+            document.getElementById('tool-active-wrapper')?.classList.add('hidden');
+            document.getElementById('tools-hub')?.classList.remove('hidden');
+        }
+
+        // Bảng IPA tiếng Anh
+        const IPA_GROUPS = [
+            {
+                title: 'Nguyên âm đơn (Monophthongs)',
+                items: [
+                    { sym: '/iː/', word: 'see' }, { sym: '/ɪ/', word: 'sit' }, { sym: '/ʊ/', word: 'book' }, { sym: '/uː/', word: 'too' },
+                    { sym: '/e/', word: 'men' }, { sym: '/ə/', word: 'teacher' }, { sym: '/ɜː/', word: 'bird' }, { sym: '/ɔː/', word: 'door' },
+                    { sym: '/æ/', word: 'cat' }, { sym: '/ʌ/', word: 'cup' }, { sym: '/ɑː/', word: 'car' }, { sym: '/ɒ/', word: 'hot' }
+                ]
+            },
+            {
+                title: 'Nguyên âm đôi (Diphthongs)',
+                items: [
+                    { sym: '/ɪə/', word: 'here' }, { sym: '/eɪ/', word: 'day' }, { sym: '/ʊə/', word: 'tour' }, { sym: '/ɔɪ/', word: 'boy' },
+                    { sym: '/əʊ/', word: 'go' }, { sym: '/eə/', word: 'hair' }, { sym: '/aɪ/', word: 'my' }, { sym: '/aʊ/', word: 'now' }
+                ]
+            },
+            {
+                title: 'Phụ âm phổ biến (Consonants)',
+                items: [
+                    { sym: '/p/', word: 'pen' }, { sym: '/b/', word: 'bad' }, { sym: '/t/', word: 'tea' }, { sym: '/d/', word: 'did' },
+                    { sym: '/tʃ/', word: 'chair' }, { sym: '/dʒ/', word: 'jam' }, { sym: '/k/', word: 'cat' }, { sym: '/ɡ/', word: 'go' },
+                    { sym: '/f/', word: 'fall' }, { sym: '/v/', word: 'van' }, { sym: '/θ/', word: 'think' }, { sym: '/ð/', word: 'this' },
+                    { sym: '/s/', word: 'sun' }, { sym: '/z/', word: 'zoo' }, { sym: '/ʃ/', word: 'she' }, { sym: '/ʒ/', word: 'vision' }
+                ]
+            }
+        ];
+        function renderIpaChart() {
+            const box = document.getElementById('ipaContainer');
+            if (!box || box.dataset.rendered === '1') return;
+            box.dataset.rendered = '1';
+            box.innerHTML = IPA_GROUPS.map(g => `
+                <div class="space-y-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${escapeHtml(g.title)}</h4>
+                    <div class="grid grid-cols-4 gap-2">
+                        ${g.items.map(it => `
+                            <button type="button" onclick="speakText('${escapeHtml(it.word)}', 0.85)" class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-center active:scale-95 transition">
+                                <div class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">${escapeHtml(it.sym)}</div>
+                                <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(it.word)}</div>
+                            </button>`).join('')}
+                    </div>
+                </div>`).join('');
+        }
+
+        // Luyện nói (Speaking)
+        const SPEAKING_PROMPTS = [
+            'Lifelong learning is essential in a fast-changing economy.',
+            'Good time management prevents last-minute cramming.',
+            'She won a full scholarship to study abroad.',
+            'Early childhood education builds strong social foundations.',
+            'Critical thinking helps students solve complex problems.'
+        ];
+        let speakingCurrentPrompt = '';
+        function nextSpeakingPrompt() {
+            speakingCurrentPrompt = SPEAKING_PROMPTS[Math.floor(Math.random() * SPEAKING_PROMPTS.length)];
+            const el = document.getElementById('speakingTarget');
+            if (el) el.textContent = speakingCurrentPrompt;
+            document.getElementById('speakingResult')?.classList.add('hidden');
+        }
+        function startSpeakingPractice() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const res = document.getElementById('speakingResult');
+            const btn = document.getElementById('speakingRecordBtn');
+            if (!SpeechRec) {
+                if (res) {
+                    res.classList.remove('hidden');
+                    res.innerHTML = '<p class="text-rose-500 font-bold">Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome để luyện nói nhé.</p>';
+                }
+                return;
+            }
+            const rec = new SpeechRec();
+            rec.lang = 'en-US';
+            rec.interimResults = false;
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-wave-square"></i> Đang nghe bạn nói...';
+            rec.onresult = (e) => {
+                const spoken = e.results?.[0]?.[0]?.transcript || '';
+                const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+                const tWords = norm(speakingCurrentPrompt);
+                const sSet = new Set(norm(spoken));
+                const matched = tWords.filter(w => sSet.has(w)).length;
+                const pct = tWords.length ? Math.round((matched / tWords.length) * 100) : 0;
+                if (res) {
+                    res.classList.remove('hidden');
+                    res.innerHTML = `<p class="font-bold text-slate-800 dark:text-slate-100">Bạn đã nói: <span class="text-indigo-600 dark:text-indigo-400">"${escapeHtml(spoken)}"</span></p><p class="font-extrabold ${pct >= 75 ? 'text-emerald-600' : 'text-amber-600'}">Độ khớp: ${pct}% (${matched}/${tWords.length} từ)</p>`;
+                }
+                if (pct >= 60) bumpStreak('Luyện nói Speaking');
+            };
+            rec.onerror = () => {
+                if (res) { res.classList.remove('hidden'); res.innerHTML = '<p class="text-rose-500 font-bold">Không nghe rõ hoặc chưa cấp quyền micro.</p>'; }
+            };
+            rec.onend = () => {
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-microphone"></i> Bấm để nói';
+            };
+            rec.start();
+        }
+
+        // Nghe chép chính tả
+        let dictationCurrentText = '';
+        function nextDictationItem() {
+            const pool = EDUCATION_LESSONS.flatMap(l => l.words).map(w => w.example).filter(Boolean);
+            dictationCurrentText = (pool.length ? pool[Math.floor(Math.random() * pool.length)] : 'Reading regularly improves your comprehension.').trim();
+            const inp = document.getElementById('dictationInput');
+            if (inp) inp.value = '';
+            document.getElementById('dictationResult')?.classList.add('hidden');
+        }
+        function playDictationAudio(rate = 1.0) {
+            if (!dictationCurrentText) nextDictationItem();
+            speakText(dictationCurrentText, rate);
+        }
+        function checkDictation() {
+            const user = (document.getElementById('dictationInput')?.value || '').trim();
+            const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+            const targetNorm = norm(dictationCurrentText);
+            const userNorm = norm(user);
+            const res = document.getElementById('dictationResult');
+            if (!res) return;
+            res.classList.remove('hidden');
+            if (userNorm && userNorm === targetNorm) {
+                res.innerHTML = `<p class="font-extrabold text-emerald-600">✓ Chính xác 100%!</p><p class="text-slate-600 dark:text-slate-300">${escapeHtml(dictationCurrentText)}</p>`;
+                bumpStreak('Nghe chép chính tả');
+            } else {
+                res.innerHTML = `<p class="font-extrabold text-amber-600">Gần đúng rồi! Kiểm tra lại câu mẫu:</p><p class="text-slate-700 dark:text-slate-200 font-semibold">${escapeHtml(dictationCurrentText)}</p>`;
+            }
+        }
+        function revealDictation() {
+            const res = document.getElementById('dictationResult');
+            if (!res) return;
+            res.classList.remove('hidden');
+            res.innerHTML = `<p class="font-bold text-indigo-600 dark:text-indigo-400">Đáp án:</p><p class="text-slate-800 dark:text-slate-100 font-semibold">${escapeHtml(dictationCurrentText)}</p>`;
+        }
+
+        // Chấm điểm Writing (ước lượng cục bộ)
+        function gradeWriting() {
+            const text = (document.getElementById('writingInput')?.value || '').trim();
+            const res = document.getElementById('writingResult');
+            if (!res) return;
+            res.classList.remove('hidden');
+            if (!text) {
+                res.innerHTML = '<p class="text-rose-500 font-bold">Vui lòng nhập đoạn văn tiếng Anh trước khi chấm.</p>';
+                return;
+            }
+            const words = text.split(/\s+/).filter(Boolean);
+            const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+            const avgLen = sentences.length ? Math.round(words.length / sentences.length) : words.length;
+            const linkers = ['however', 'therefore', 'moreover', 'furthermore', 'although', 'because', 'in addition', 'consequently', 'for example', 'overall'];
+            const lower = text.toLowerCase();
+            const usedLinkers = linkers.filter(l => lower.includes(l));
+            let score = 4.5;
+            if (words.length >= 25) score += 0.5;
+            if (words.length >= 60) score += 0.5;
+            if (words.length >= 120) score += 0.5;
+            if (usedLinkers.length >= 1) score += 0.5;
+            if (usedLinkers.length >= 3) score += 0.5;
+            if (avgLen >= 10 && avgLen <= 24) score += 0.5;
+            score = Math.min(8.5, score);
+            res.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-sm text-amber-600 dark:text-amber-400">Band ước lượng: ${score.toFixed(1)}</span>
+                    <span class="text-[11px] font-bold text-slate-500">${words.length} từ • ${sentences.length} câu</span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300">Độ dài trung bình: <b>${avgLen} từ/câu</b>. Từ nối đã dùng (${usedLinkers.length}): <b>${usedLinkers.length ? escapeHtml(usedLinkers.join(', ')) : 'chưa có'}</b>.</p>
+                <p class="text-indigo-600 dark:text-indigo-400 font-medium">${words.length < 40 ? 'Gợi ý: Viết thêm ý tưởng & ví dụ cụ thể (trên 60 từ) để tăng điểm.' : 'Tốt lắm! Hãy kiểm tra lại thì động từ và dấu câu để bài viết mạch lạc hơn.'}</p>`;
+            if (words.length >= 20) bumpStreak('Chấm điểm Writing');
+        }
         async function lookupWord(e) {
             e.preventDefault();
             const q = document.getElementById('dictInput').value.trim(); if (!q) return;
@@ -1953,7 +1997,7 @@
                     : 'py-2 rounded-xl text-xs font-bold transition-all text-slate-500 dark:text-slate-400';
             });
             const msgs = {
-                all: 'Education & Learning đã đủ 10 bài học từ Education.docx. Mọi thay đổi được tự lưu.',
+                all: 'Education & Learning đã đủ 10 bài học. Mọi thay đổi được tự lưu trên máy.',
                 unread: 'Không có thông báo chưa đọc.',
                 pinned: 'Mẹo: Xuất file .json định kỳ trong Cài đặt để dự phòng dữ liệu.',
                 gifts: '🎁 Hoàn thành 1 bài học để tăng Streak ngay hôm nay!'
@@ -1963,8 +2007,38 @@
 
         function openSettingsModal() { document.getElementById('settingsModal')?.classList.remove('hidden'); }
         function closeSettingsModal() { document.getElementById('settingsModal')?.classList.add('hidden'); }
+        async function checkForAppUpdate() {
+            const btn = document.getElementById('btnCheckUpdate');
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang kiểm tra bản mới...';
+            }
+            try {
+                persistAllChangesNow(true);
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map(r => r.update().catch(() => {})));
+                }
+                if ('caches' in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map(k => caches.delete(k)));
+                }
+                showToast('Đang tải lại phiên bản mới nhất...');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 700);
+            } catch {
+                showToast('Không thể kiểm tra cập nhật. Hãy thử tải lại trang.');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
+        }
         function exportData() {
-            const blob = new Blob([JSON.stringify({ vocabList, completedLessons, appSettings, studyDays, studyHistory, streak: Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0), lastStreakDate: localStorage.getItem(STORAGE_KEY_LAST_STREAK_DATE) || '' }, null, 2)], { type: 'application/json' });
+            const localAccounts = readAllAccounts();
+            const blob = new Blob([JSON.stringify({ vocabList, completedLessons, appSettings, studyDays, studyHistory, localAccounts, xp: userXp, streak: Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0), lastStreakDate: localStorage.getItem(STORAGE_KEY_LAST_STREAK_DATE) || '' }, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href = url; a.download = `thinhenglish-backup-${getDateKey()}.json`; a.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -1980,7 +2054,12 @@
                     if (Array.isArray(d.completedLessons)) completedLessons = d.completedLessons;
                     if (Array.isArray(d.studyDays)) studyDays = d.studyDays;
                     if (Array.isArray(d.studyHistory)) studyHistory = d.studyHistory;
+                    if (d.localAccounts && typeof d.localAccounts === 'object' && !Array.isArray(d.localAccounts)) {
+                        const currentAccounts = readAllAccounts();
+                        writeAllAccounts({ ...currentAccounts, ...d.localAccounts });
+                    }
                     if (d.appSettings) appSettings = { ...appSettings, ...d.appSettings };
+                    if (typeof d.xp === 'number' && d.xp >= 0) userXp = d.xp;
                     if (typeof d.streak === 'number') localStorage.setItem(STORAGE_KEY_STREAK, String(d.streak));
                     if (d.lastStreakDate) localStorage.setItem(STORAGE_KEY_LAST_STREAK_DATE, d.lastStreakDate);
                     persistAllChangesNow(true);
@@ -2053,10 +2132,11 @@
             }
         }
         function wipeLocalData() {
-            [STORAGE_KEY_EN, STORAGE_KEY_DARK, STORAGE_KEY_STREAK, STORAGE_KEY_COMPLETED, STORAGE_KEY_SETTINGS, STORAGE_KEY_STUDY_DAYS, STORAGE_KEY_LAST_STREAK_DATE, STORAGE_KEY_STUDY_HISTORY, PIN_STORAGE_KEY].forEach(k => localStorage.removeItem(k));
-            vocabList = [...DEFAULT_VOCAB_EN]; completedLessons = []; studyDays = []; studyHistory = [];
+            // Giữ nguyên danh sách tài khoản đã tạo & phiên đăng nhập; chỉ xóa dữ liệu học tập/cài đặt/PIN
+            [STORAGE_KEY_EN, STORAGE_KEY_DARK, STORAGE_KEY_STREAK, STORAGE_KEY_COMPLETED, STORAGE_KEY_SETTINGS, STORAGE_KEY_STUDY_DAYS, STORAGE_KEY_LAST_STREAK_DATE, STORAGE_KEY_STUDY_HISTORY, STORAGE_KEY_XP, PIN_STORAGE_KEY].forEach(k => localStorage.removeItem(k));
+            vocabList = [...DEFAULT_VOCAB_EN]; completedLessons = []; studyDays = []; studyHistory = []; userXp = 0;
             closeSettingsModal(); renderVocabList(); updateRoadmapProgressUI(); updateHomeUI();
-            showToast('Đã xóa sạch dữ liệu trên máy');
+            showToast('Đã xóa dữ liệu học (tài khoản vẫn được giữ nguyên)');
         }
 
         // ================= AUTH & QUẢN LÝ TÀI KHOẢN =================
@@ -2112,8 +2192,7 @@
             if (!email) { showAuthError('Vui lòng nhập email cá nhân.'); return; }
 
             try {
-                const rawAccounts = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_KEY), {});
-                const accounts = (rawAccounts && typeof rawAccounts === 'object' && !Array.isArray(rawAccounts)) ? rawAccounts : {};
+                const accounts = readAllAccounts();
                 const existing = Object.prototype.hasOwnProperty.call(accounts, email) ? accounts[email] : null;
 
                 if (authMode === 'register') {
@@ -2123,11 +2202,12 @@
                     if (passInput !== confirmPassInput) { showAuthError('Mật khẩu nhập lại không khớp.'); return; }
 
                     const secretHash = await hashAuthSecret(email, passInput);
+                    const nowTs = Date.now();
                     accounts[email] = {
-                        email, displayName: nameInput, phone: '', secretHash, createdAt: Date.now(),
-                        snapshot: { vocabList, completedLessons, studyDays, studyHistory, appSettings, streak: Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0), lastStreakDate: localStorage.getItem(STORAGE_KEY_LAST_STREAK_DATE) || '', updatedAt: Date.now() }
+                        email, displayName: nameInput, phone: '', secretHash, createdAt: nowTs, lastLoginAt: nowTs, updatedAt: nowTs,
+                        snapshot: { vocabList, completedLessons, studyDays, studyHistory, appSettings, xp: userXp, streak: Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0), lastStreakDate: localStorage.getItem(STORAGE_KEY_LAST_STREAK_DATE) || '', updatedAt: nowTs }
                     };
-                    localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
+                    writeAllAccounts(accounts);
                     lastGeneratedPassword = passInput;
                     document.getElementById('createdAccountEmail').textContent = email;
                     document.getElementById('createdAccountPassword').textContent = passInput;
@@ -2152,13 +2232,16 @@
                         if (snap.lastStreakDate) localStorage.setItem(STORAGE_KEY_LAST_STREAK_DATE, snap.lastStreakDate);
                         persistAllChangesNow(false);
                     }
+                    existing.lastLoginAt = Date.now();
+                    accounts[email] = existing;
+                    writeAllAccounts(accounts);
                     const resolvedName = existing.displayName || email.split('@')[0];
                     const sessionUser = { email, displayName: resolvedName, phone: existing.phone || '', photoURL: `https://placehold.co/96x96/4f46e5/ffffff?text=${encodeURIComponent(resolvedName.charAt(0).toUpperCase())}`, mode: 'local' };
                     localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(sessionUser));
                     updateAuthUI(sessionUser, 'Tài khoản cá nhân (đã lưu máy)');
-                    renderVocabList(); updateRoadmapProgressUI(); updateHomeUI();
+                    renderVocabList(); updateRoadmapProgressUI(); updateHomeUI(); applySettingsUI(); applyAppLanguage();
+                    showToast(`Chào mừng trở lại, ${resolvedName}!`);
                     closeAuthModal();
-                    showToast(`Xin chào, ${resolvedName}!`);
                 }
             } catch (err) {
                 showAuthError(err?.message || 'Không thể xử lý tài khoản.');
@@ -2166,29 +2249,89 @@
         }
 
         function restoreLocalSession() {
+            const accounts = readAllAccounts();
             const session = safeJsonParse(localStorage.getItem(LOCAL_SESSION_KEY), null);
-            if (session?.email) { updateAuthUI(session, 'Tài khoản cá nhân (đã lưu máy)'); return true; }
+            if (session?.email && accounts[session.email]) { updateAuthUI(session, 'Tài khoản cá nhân (đã lưu máy)'); return true; }
             return false;
         }
 
+        function deleteRegisteredAccount(email) {
+            const target = String(email || '').trim().toLowerCase();
+            if (!target) return;
+            const isEn = resolveEffectiveLanguage() === 'en';
+            const accounts = readAllAccounts();
+            if (!accounts[target]) return;
+            delete accounts[target];
+            writeAllAccounts(accounts);
+            const session = safeJsonParse(localStorage.getItem(LOCAL_SESSION_KEY), null);
+            if (session?.email === target) {
+                localStorage.removeItem(LOCAL_SESSION_KEY);
+                updateAuthUI(null);
+            } else {
+                renderRegisteredAccountsList(session?.email || '');
+            }
+            showToast(isEn ? `Deleted account ${target}` : `Đã xóa tài khoản ${target}`);
+        }
+
+        function renderRegisteredAccountsList(activeEmail = '') {
+            const listEl = document.getElementById('registeredAccountsList');
+            const countEl = document.getElementById('registeredAccountsCount');
+            if (!listEl) return;
+            const isEn = resolveEffectiveLanguage() === 'en';
+            const accounts = readAllAccounts();
+            const entries = Object.values(accounts).filter(a => a && typeof a === 'object' && a.email);
+            if (countEl) countEl.textContent = isEn ? `${entries.length} ${entries.length === 1 ? 'account' : 'accounts'}` : `${entries.length} tài khoản`;
+            if (!entries.length) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-3">${isEn ? 'No accounts created on this device yet.' : 'Chưa có tài khoản nào được tạo trên thiết bị này.'}</p>`;
+                return;
+            }
+            entries.sort((a, b) => (b.lastLoginAt || b.createdAt || 0) - (a.lastLoginAt || a.createdAt || 0));
+            listEl.innerHTML = entries.map(acc => {
+                const isCurrent = activeEmail && acc.email === activeEmail;
+                const createdStr = acc.createdAt ? new Date(acc.createdAt).toLocaleString(isEn ? 'en-US' : 'vi-VN') : (isEn ? 'Unknown' : 'Không rõ');
+                const lastLoginStr = acc.lastLoginAt ? new Date(acc.lastLoginAt).toLocaleString(isEn ? 'en-US' : 'vi-VN') : createdStr;
+                const cardCount = Array.isArray(acc.snapshot?.vocabList) ? acc.snapshot.vocabList.length : 0;
+                const safeEmailAttr = escapeHtml(acc.email).replace(/'/g, "\\'");
+                return `
+                    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border ${isCurrent ? 'border-indigo-400 dark:border-indigo-500' : 'border-slate-200 dark:border-slate-700'} space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(acc.displayName || acc.email)}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${isCurrent ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400">${isEn ? 'Active' : 'Đang dùng'}</span>` : ''}
+                                <button type="button" onclick="deleteRegisteredAccount('${safeEmailAttr}')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 active:scale-95 transition">${isEn ? 'Delete' : 'Xóa'}</button>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${escapeHtml(acc.email)}${acc.phone ? ` • ${escapeHtml(acc.phone)}` : ''}</p>
+                        <div class="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+                            <span>${isEn ? 'Created' : 'Tạo'}: ${escapeHtml(createdStr)}</span>
+                            <span>${cardCount} ${isEn ? 'cards' : 'thẻ'}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400">${isEn ? 'Last login' : 'Đăng nhập gần nhất'}: ${escapeHtml(lastLoginStr)}</p>
+                    </div>`;
+            }).join('');
+        }
+
         function syncAccountManagementUI(user) {
+            const isEn = resolveEffectiveLanguage() === 'en';
             const sub = document.getElementById('profileAccountManageSub');
             const phoneBadge = document.getElementById('profileAccountPhoneBadge');
             const phoneInput = document.getElementById('accPhoneInput');
             const emailInput = document.getElementById('accEmailInput');
             if (!user?.email) {
-                if (sub) sub.textContent = 'Đăng nhập để thêm SĐT, đổi email & mật khẩu';
-                if (phoneBadge) phoneBadge.textContent = 'Chưa đăng nhập';
+                if (sub) sub.textContent = isEn ? 'Sign in to add phone, change email & password' : 'Đăng nhập để thêm SĐT, đổi email & mật khẩu';
+                if (phoneBadge) phoneBadge.textContent = isEn ? 'Signed out' : 'Chưa đăng nhập';
+                renderRegisteredAccountsList('');
                 document.getElementById('accountManageModal')?.classList.add('hidden');
                 return;
             }
-            const accounts = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_KEY), {});
+            const accounts = readAllAccounts();
             const acc = (accounts && accounts[user.email]) || {};
             const phone = acc.phone || user.phone || '';
-            if (sub) sub.textContent = phone ? `SĐT: ${phone} • ${user.email}` : `Chưa có SĐT • ${user.email}`;
-            if (phoneBadge) phoneBadge.textContent = phone ? `SĐT: ${phone}` : 'Chưa có SĐT';
+            if (sub) sub.textContent = phone ? `${isEn ? 'Phone' : 'SĐT'}: ${phone} • ${user.email}` : `${isEn ? 'No phone' : 'Chưa có SĐT'} • ${user.email}`;
+            if (phoneBadge) phoneBadge.textContent = phone ? `${isEn ? 'Phone' : 'SĐT'}: ${phone}` : (isEn ? 'No phone' : 'Chưa có SĐT');
             if (phoneInput && document.activeElement !== phoneInput) phoneInput.value = phone;
             if (emailInput && document.activeElement !== emailInput) emailInput.value = user.email || '';
+            renderRegisteredAccountsList(user.email);
         }
 
         function openAccountManageModal() {
@@ -2200,7 +2343,7 @@
         function closeAccountManageModal() { document.getElementById('accountManageModal')?.classList.add('hidden'); }
 
         async function verifyCurrentAccountPassword(email, password) {
-            const accounts = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_KEY), {});
+            const accounts = readAllAccounts();
             const acc = (accounts && accounts[email]) || null;
             if (!acc || !acc.secretHash) throw new Error('Không tìm thấy tài khoản trên máy.');
             const digest = await hashAuthSecret(email, password);
@@ -2218,7 +2361,7 @@
             try {
                 const { accounts, acc } = await verifyCurrentAccountPassword(session.email, password);
                 acc.phone = phone; accounts[session.email] = acc;
-                localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
+                writeAllAccounts(accounts);
                 session.phone = phone; localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(session));
                 document.getElementById('accPhonePasswordInput').value = '';
                 syncAccountManagementUI(session);
@@ -2240,7 +2383,7 @@
                 const newSecretHash = await hashAuthSecret(newEmail, password);
                 delete accounts[oldEmail];
                 accounts[newEmail] = Object.assign({}, acc, { email: newEmail, secretHash: newSecretHash, updatedAt: Date.now() });
-                localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
+                writeAllAccounts(accounts);
                 const nextSession = Object.assign({}, session, { email: newEmail });
                 localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(nextSession));
                 document.getElementById('accEmailPasswordInput').value = '';
@@ -2263,7 +2406,7 @@
                 acc.secretHash = await hashAuthSecret(session.email, newPass);
                 acc.updatedAt = Date.now();
                 accounts[session.email] = acc;
-                localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
+                writeAllAccounts(accounts);
                 ['accCurrentPasswordInput', 'accNewPasswordInput', 'accConfirmNewPasswordInput'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
                 showToast('Đã đổi mật khẩu thành công');
             } catch (err) { showToast(err?.message || 'Lỗi đổi mật khẩu'); }
@@ -2317,24 +2460,285 @@
             if (showMsg) showToast('Đã lưu dữ liệu hồ sơ trên máy');
         }
 
-        function removeNetlifyOverlayBadges() {
-            const prune = () => {
-                const candidates = document.querySelectorAll('a[href*="netlify.com"], div, aside, button');
-                candidates.forEach((el) => {
-                    if (el.closest('#toast, #authModal, #settingsModal, #notificationsModal, #streakModal, #accountManageModal, #pinLockScreen, #pinSetupModal')) return;
-                    const text = (el.textContent || '').trim();
-                    const style = window.getComputedStyle(el);
-                    const isFixedBottom = style.position === 'fixed' && parseFloat(style.bottom) >= 0 && parseFloat(style.bottom) <= 48;
-                    if (text.includes('Powered by Netlify') && (isFixedBottom || el.tagName === 'A')) {
-                        el.remove();
+        // ================= TRANG CHỦ & ĐIỀU HƯỚNG TAB =================
+        function getGamePool() {
+            const eduWords = EDUCATION_LESSONS.flatMap(l => l.words).map((w, i) => ({
+                id: 'edu_pool_' + i,
+                word: w.word,
+                phonetic: w.phonetic || '',
+                meaning: w.meaning,
+                example: w.example || '',
+                topic: 'Education'
+            }));
+            return vocabList.length >= 4 ? vocabList : [...vocabList, ...eduWords];
+        }
+
+        function refreshHomeWordOfTheDay() {
+            const pool = getGamePool();
+            if (!pool.length) return;
+            homeCurrentWord = pool[Math.floor(Math.random() * pool.length)];
+            const wordEl = document.getElementById('homeWotdWord');
+            const phonEl = document.getElementById('homeWotdPhonetic');
+            const meanEl = document.getElementById('homeWotdMeaning');
+            const exEl = document.getElementById('homeWotdExample');
+            if (wordEl) wordEl.textContent = homeCurrentWord.word || '';
+            if (phonEl) phonEl.textContent = homeCurrentWord.phonetic || '';
+            if (meanEl) meanEl.textContent = homeCurrentWord.meaning || '';
+            if (exEl) exEl.textContent = homeCurrentWord.example || 'No example sentence available.';
+        }
+
+        function speakHomeWord() {
+            if (homeCurrentWord?.word) speakText(homeCurrentWord.word, 1.0);
+        }
+
+        function addUserXp(amount, reason = 'Học tập') {
+            const add = Math.max(0, Number(amount) || 0);
+            if (!add) return;
+            const prevStage = getTreeStageInfo(userXp).current.level;
+            userXp += add;
+            try { localStorage.setItem(STORAGE_KEY_XP, String(userXp)); } catch {}
+            const nextStage = getTreeStageInfo(userXp).current;
+            if (nextStage.level > prevStage) {
+                const isEn = resolveEffectiveLanguage() === 'en';
+                showToast(isEn ? `🎉 Level up! ${nextStage.en}` : `🎉 Thăng cấp! Cây đã đạt ${nextStage.vi}`);
+            }
+            recordStudyHistory(`+${add} XP`, reason);
+            renderTreeProgressCard();
+            persistAllChangesNow(true);
+        }
+
+        function getTreeStageInfo(xp) {
+            let idx = 0;
+            for (let i = 0; i < TREE_STAGES.length; i++) {
+                if (xp >= TREE_STAGES[i].minXp) idx = i;
+            }
+            const current = TREE_STAGES[idx];
+            const next = TREE_STAGES[idx + 1] || null;
+            if (!next) {
+                return { current, next: null, pct: 100, remaining: 0, stageIndex: idx };
+            }
+            const span = next.minXp - current.minXp;
+            const progress = Math.max(0, xp - current.minXp);
+            const pct = Math.min(100, Math.round((progress / span) * 100));
+            const remaining = Math.max(0, next.minXp - xp);
+            return { current, next, pct, remaining, stageIndex: idx };
+        }
+
+        function getTreeSvg(level) {
+            const base = `<ellipse cx="50" cy="78" rx="34" ry="8" fill="#d9efe9"/>`;
+            if (level <= 1) {
+                return `<svg viewBox="0 0 100 100" class="w-24 h-24">${base}<path d="M50 76 Q44 68 50 62 Q56 68 50 76 Z" fill="#8b5a2b"/><path d="M50 66 Q55 60 58 63" stroke="#10b981" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+            }
+            if (level === 2) {
+                return `<svg viewBox="0 0 100 100" class="w-24 h-24">${base}<path d="M50 78 L50 56" stroke="#7c4a21" stroke-width="4" stroke-linecap="round"/><path d="M50 60 C39 54 36 45 45 46 C49 46 50 52 50 60 Z" fill="#0d9488"/><path d="M50 58 C61 52 64 43 55 44 C51 44 50 50 50 58 Z" fill="#14b8a6"/></svg>`;
+            }
+            if (level === 3) {
+                return `<svg viewBox="0 0 100 100" class="w-24 h-24">${base}<path d="M50 78 L50 40" stroke="#7c4a21" stroke-width="5" stroke-linecap="round"/><path d="M50 58 C36 52 34 42 44 43 C48 43 50 50 50 58 Z" fill="#0d9488"/><path d="M50 50 C64 44 66 34 56 35 C52 35 50 42 50 50 Z" fill="#14b8a6"/><path d="M50 42 C42 32 45 24 50 28 C55 24 58 32 50 42 Z" fill="#10b981"/></svg>`;
+            }
+            if (level === 4) {
+                return `<svg viewBox="0 0 100 100" class="w-24 h-24">${base}<path d="M50 78 L50 38 M50 56 L36 44 M50 50 L64 38" stroke="#7c4a21" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="40" r="10" fill="#0d9488"/><circle cx="66" cy="34" r="10" fill="#14b8a6"/><circle cx="50" cy="30" r="12" fill="#10b981"/></svg>`;
+            }
+            if (level === 5) {
+                return `<svg viewBox="0 0 100 100" class="w-24 h-24">${base}<path d="M50 78 L50 42" stroke="#7c4a21" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="42" r="14" fill="#0d9488"/><circle cx="66" cy="40" r="14" fill="#0f766e"/><circle cx="50" cy="28" r="18" fill="#10b981"/></svg>`;
+            }
+            return `<svg viewBox="0 0 100 100" class="w-24 h-24">${base}<path d="M50 78 L50 42" stroke="#7c4a21" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="42" r="14" fill="#0d9488"/><circle cx="66" cy="40" r="14" fill="#0f766e"/><circle cx="50" cy="28" r="18" fill="#10b981"/><circle cx="40" cy="36" r="4" fill="#f97316"/><circle cx="60" cy="30" r="4" fill="#f59e0b"/><circle cx="52" cy="42" r="3.5" fill="#ef4444"/></svg>`;
+        }
+
+        function renderTreeProgressCard() {
+            const titleEl = document.getElementById('treeStageTitle');
+            if (!titleEl) return;
+            const isEn = resolveEffectiveLanguage() === 'en';
+            const { current, next, pct, remaining, stageIndex } = getTreeStageInfo(userXp);
+
+            titleEl.textContent = isEn ? current.en : current.vi;
+            const descEl = document.getElementById('treeStageDesc');
+            if (descEl) {
+                descEl.textContent = isEn
+                    ? 'Every completed lesson adds XP to your tree. Watch it grow as you learn.'
+                    : 'Mỗi bài hoàn thành bổ sung XP cho cây. Cây lớn dần theo tiến độ của toàn bộ khoá học.';
+            }
+
+            const illEl = document.getElementById('treeIllustration');
+            if (illEl) illEl.innerHTML = getTreeSvg(current.level);
+
+            const remainEl = document.getElementById('treeXpRemainText');
+            if (remainEl) {
+                if (next) {
+                    remainEl.textContent = isEn
+                        ? `${remaining} XP left to reach ${next.en}`
+                        : `Còn ${remaining} XP để đạt ${next.vi}`;
+                } else {
+                    remainEl.textContent = isEn ? 'Max level reached! Keep growing.' : 'Đã đạt cấp tối đa! Tiếp tục ôn luyện nhé.';
+                }
+            }
+            const pctBadge = document.getElementById('treeXpPercentBadge');
+            if (pctBadge) pctBadge.textContent = `${pct}%`;
+            const bar = document.getElementById('treeXpProgressBar');
+            if (bar) bar.style.width = `${pct}%`;
+            const totalXpEl = document.getElementById('treeTotalXpLabel');
+            if (totalXpEl) totalXpEl.textContent = isEn ? `Total XP: ${userXp}` : `Tổng XP: ${userXp}`;
+
+            const stagesGrid = document.getElementById('treeStagesGrid');
+            if (stagesGrid) {
+                stagesGrid.innerHTML = TREE_STAGES.map((st, idx) => {
+                    const done = idx < stageIndex;
+                    const active = idx === stageIndex;
+                    const badgeClass = done
+                        ? 'bg-[#1e3a5f] text-white'
+                        : active
+                            ? 'bg-[#1e3a5f] text-white ring-4 ring-sky-200 dark:ring-sky-700'
+                            : 'bg-transparent text-slate-400';
+                    return `
+                        <div class="flex flex-col items-center gap-1 min-w-0">
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center text-[11px] font-extrabold transition ${badgeClass}">
+                                ${done ? '✓' : st.code}
+                            </div>
+                            <span class="text-[9px] font-bold leading-tight truncate w-full ${active || done ? 'text-[#1e3a5f] dark:text-sky-300' : 'text-slate-400'}">${escapeHtml(isEn ? st.en : st.vi)}</span>
+                        </div>`;
+                }).join('');
+            }
+
+            // Chuỗi ngày học trong tuần (T2 - CN)
+            const curStreak = Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0);
+            const flameEl = document.getElementById('treeStreakFlame');
+            const numEl = document.getElementById('treeStreakNumber');
+            const unitEl = document.getElementById('treeStreakUnit');
+            const hintEl = document.getElementById('treeStreakHint');
+            if (flameEl) flameEl.className = curStreak > 0 ? 'text-2xl leading-none mt-0.5' : 'text-2xl opacity-35 grayscale leading-none mt-0.5';
+            if (numEl) numEl.textContent = String(curStreak);
+            if (unitEl) unitEl.textContent = isEn ? (curStreak === 1 ? 'day streak' : 'day streak') : 'ngày học liên tiếp';
+            if (hintEl) {
+                hintEl.textContent = curStreak > 0
+                    ? (isEn ? 'Awesome! Keep studying daily to protect your flame.' : 'Tuyệt vời! Học mỗi ngày để giữ ngọn lửa chuỗi.')
+                    : (isEn ? 'Complete a lesson or review cards to light the flame.' : 'Học một bài hoặc ôn thẻ để nhóm lửa lại.');
+            }
+
+            const weekEl = document.getElementById('treeWeekDots');
+            if (weekEl) {
+                const now = new Date();
+                const dayOfWeek = (now.getDay() + 6) % 7; // 0 = T2, 6 = CN
+                const monday = new Date(now);
+                monday.setDate(now.getDate() - dayOfWeek);
+                const labels = isEn ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+                weekEl.innerHTML = labels.map((lbl, i) => {
+                    const d = new Date(monday);
+                    d.setDate(monday.getDate() + i);
+                    const key = getDateKey(d);
+                    const studied = studyDays.includes(key);
+                    const isToday = i === dayOfWeek;
+                    const circleClass = studied
+                        ? 'bg-sky-500 text-white border-2 border-sky-500'
+                        : isToday
+                            ? 'bg-transparent border-2 border-dashed border-amber-500 text-amber-600'
+                            : 'bg-sky-100/80 dark:bg-slate-800 border-2 border-transparent text-transparent';
+                    return `
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="text-[10px] font-bold ${isToday ? 'text-[#1e3a5f] dark:text-amber-300' : 'text-slate-400'}">${lbl}</span>
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-extrabold ${circleClass}">
+                                ${studied ? '✓' : ''}
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+        }
+
+        function updateHomeUI() {
+            const totalEl = document.getElementById('homeStatTotal');
+            const masteredEl = document.getElementById('homeStatMastered');
+            const lessonsEl = document.getElementById('homeStatLessons');
+            if (totalEl) totalEl.textContent = String(vocabList.length);
+            if (masteredEl) masteredEl.textContent = String(vocabList.filter(v => v.mastered).length);
+            if (lessonsEl) {
+                const done = EDUCATION_LESSONS.filter(l => completedLessons.includes(l.id)).length;
+                lessonsEl.textContent = `${done}/${EDUCATION_LESSONS.length}`;
+            }
+            renderTreeProgressCard();
+            if (!homeCurrentWord) refreshHomeWordOfTheDay();
+        }
+
+        function switchTab(tabName) {
+            const sections = ['home', 'games', 'roadmap', 'quiz', 'profile', 'vocab', 'tools'];
+            sections.forEach(s => {
+                const sec = document.getElementById('tab-' + s);
+                if (sec) sec.classList.toggle('hidden', s !== tabName);
+            });
+            ['home', 'roadmap', 'vocab', 'tools', 'profile'].forEach(n => {
+                const btn = document.getElementById('nav-' + n);
+                if (!btn) return;
+                const active = n === tabName;
+                btn.className = active
+                    ? 'flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-900/30 transition'
+                    : 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition';
+            });
+            if (tabName === 'home') updateHomeUI();
+            if (tabName === 'vocab') renderVocabList();
+            if (tabName === 'roadmap') updateRoadmapProgressUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openGame(gameId) {
+            switchTab('games');
+            ['game-deck-selector', 'game-match', 'game-scramble', 'game-tf'].forEach(id => {
+                document.getElementById(id)?.classList.add('hidden');
+            });
+            if (gameId === 'quiz') {
+                switchTab('quiz');
+                startQuiz();
+            } else if (gameId === 'scramble') {
+                document.getElementById('game-scramble')?.classList.remove('hidden');
+                startScrambleGame();
+            } else if (gameId === 'tf') {
+                document.getElementById('game-tf')?.classList.remove('hidden');
+                startTfGame();
+            } else if (gameId === 'match') {
+                document.getElementById('game-match')?.classList.remove('hidden');
+                startMatchGame();
+            }
+        }
+
+        function startMatchGame() {
+            const grid = document.getElementById('matchGrid');
+            const badge = document.getElementById('matchScoreBadge');
+            const doneBox = document.getElementById('matchDoneBox');
+            if (!grid) return;
+            doneBox?.classList.add('hidden');
+            const pairs = [...getGamePool()].sort(() => Math.random() - 0.5).slice(0, 5);
+            const left = pairs.map((p, i) => ({ id: i, text: p.word, side: 'en' })).sort(() => Math.random() - 0.5);
+            const right = pairs.map((p, i) => ({ id: i, text: p.meaning, side: 'vi' })).sort(() => Math.random() - 0.5);
+            let selected = null, matchedCount = 0;
+            if (badge) badge.textContent = `0 / ${pairs.length}`;
+            grid.innerHTML = left.map((item, idx) => `
+                <button type="button" data-side="en" data-id="${item.id}" class="match-btn p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white active:scale-95 transition">${escapeHtml(item.text)}</button>
+                <button type="button" data-side="vi" data-id="${right[idx].id}" class="match-btn p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 active:scale-95 transition">${escapeHtml(right[idx].text)}</button>
+            `).join('');
+            grid.querySelectorAll('.match-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.disabled) return;
+                    if (!selected) {
+                        selected = btn;
+                        btn.classList.add('border-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-900/40');
+                    } else if (selected === btn) {
+                        selected.classList.remove('border-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-900/40');
+                        selected = null;
+                    } else if (selected.dataset.side !== btn.dataset.side && selected.dataset.id === btn.dataset.id) {
+                        [selected, btn].forEach(b => {
+                            b.disabled = true;
+                            b.className = 'p-3 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 border border-emerald-500 text-emerald-700 dark:text-emerald-300 text-xs font-bold opacity-70';
+                        });
+                        selected = null;
+                        matchedCount++;
+                        if (badge) badge.textContent = `${matchedCount} / ${pairs.length}`;
+                        if (matchedCount === pairs.length) {
+                            doneBox?.classList.remove('hidden');
+                            bumpStreak('Ghép cặp từ');
+                        }
+                    } else {
+                        selected.classList.remove('border-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-900/40');
+                        selected = null;
+                        showToast('Chưa khớp, thử lại nhé!');
                     }
                 });
-            };
-            prune();
-            if (document.body && typeof MutationObserver !== 'undefined') {
-                const observer = new MutationObserver(() => prune());
-                observer.observe(document.body, { childList: true, subtree: true });
-            }
+            });
         }
 
         window.onload = function () {
@@ -2344,7 +2748,6 @@
             updateRoadmapProgressUI(); renderIeltsCards(); renderVocabList(); applyAppLanguage(); applySettingsUI();
             syncStreakByDate(); updateHomeUI(); switchTab('home');
             restoreLocalSession();
-            removeNetlifyOverlayBadges();
 
             document.addEventListener('change', () => scheduleAutoSave(100), true);
             window.addEventListener('pagehide', () => persistAllChangesNow(true));
