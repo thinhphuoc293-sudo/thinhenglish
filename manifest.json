@@ -1,7 +1,8 @@
 {
   "name": "ThinhEnglish",
   "short_name": "ThinhEnglish",
-  "start_url": "/",
+ "start_url": "/thinhenglish/index.html",
+  "scope": "/thinhenglish/",
   "display": "standalone",
   "background_color": "#4f46e5",
   "theme_color": "#4f46e5",
