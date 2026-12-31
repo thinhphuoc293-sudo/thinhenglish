@@ -1221,6 +1221,27 @@
         let streakViewDate = new Date();
         let homeCurrentWord = null;
 
+        function resetAppStateToGuestDefaults() {
+            vocabList = [...DEFAULT_VOCAB_EN];
+            completedLessons = [];
+            studyDays = [];
+            studyHistory = [];
+            userXp = 0;
+            localStorage.removeItem(STORAGE_KEY_EN);
+            localStorage.removeItem(STORAGE_KEY_COMPLETED);
+            localStorage.removeItem(STORAGE_KEY_STUDY_DAYS);
+            localStorage.removeItem(STORAGE_KEY_STUDY_HISTORY);
+            localStorage.removeItem(STORAGE_KEY_XP);
+            localStorage.removeItem(STORAGE_KEY_STREAK);
+            localStorage.removeItem(STORAGE_KEY_LAST_STREAK_DATE);
+            updateStreakUI(0);
+            renderVocabList();
+            updateRoadmapProgressUI();
+            updateHomeUI();
+            applySettingsUI();
+            applyAppLanguage();
+        }
+
         function readAllAccounts() {
             const primary = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_KEY), null);
             const backup = safeJsonParse(localStorage.getItem(LOCAL_ACCOUNTS_BACKUP_KEY), null);
@@ -2518,9 +2539,10 @@
         function signOutUser() {
             persistAllChangesNow(true);
             localStorage.removeItem(LOCAL_SESSION_KEY);
+            resetAppStateToGuestDefaults();
             updateAuthUI(null);
             closeAuthModal();
-            showToast('Đã đăng xuất');
+            showToast('Đã đăng xuất (dữ liệu đã được trả về mặc định)');
         }
         function syncCloudNow(showMsg = false) {
             persistAllChangesNow(true);
@@ -3043,9 +3065,10 @@
                 currentCloudUser = null;
             }
             localStorage.removeItem(LOCAL_SESSION_KEY);
+            resetAppStateToGuestDefaults();
             updateAuthUI(null);
             closeAuthModal();
-            showToast('Đã đăng xuất');
+            showToast('Đã đăng xuất (dữ liệu đã được trả về mặc định)');
         };
 
         // Ghi đè Đổi email & Đổi mật khẩu trên đám mây
