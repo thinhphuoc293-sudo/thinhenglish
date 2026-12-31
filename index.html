@@ -792,6 +792,73 @@
         </div>
     </nav>
 
+    <!-- ================= MODAL ĐĂNG NHẬP / TÀI KHOẢN ================= -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 space-y-4 my-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">Tài khoản ThinhEnglish</h3>
+                <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center active:scale-95 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Chưa đăng nhập -->
+            <div id="authSignedOutView" class="space-y-4">
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900">
+                    <button id="authModeLoginBtn" type="button" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">Đăng nhập</button>
+                    <button id="authModeRegisterBtn" type="button" onclick="switchAuthMode('register')" class="py-2 rounded-xl text-xs font-bold transition-all text-slate-500 dark:text-slate-400">Tạo tài khoản</button>
+                </div>
+
+                <form onsubmit="handleLocalAuthSubmit(event)" class="space-y-2.5">
+                    <input id="authNameInput" type="text" placeholder="Tên hiển thị của bạn" class="hidden w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <input id="authEmailInput" type="email" required placeholder="Email cá nhân" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <input id="authPasswordInput" type="password" required minlength="6" placeholder="Mật khẩu đã tạo cho email này" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <input id="authConfirmPasswordInput" type="password" minlength="6" placeholder="Nhập lại mật khẩu" class="hidden w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <p id="authAutoPassHint" class="hidden text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">Mật khẩu được băm bảo mật SHA-256 và lưu cục bộ trên thiết bị của bạn.</p>
+                    <p id="authErrorBox" class="hidden text-xs font-bold text-rose-500 bg-rose-50 dark:bg-rose-900/30 rounded-xl px-3 py-2"></p>
+                    <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+                    </button>
+                </form>
+
+                <!-- Thông báo mật khẩu sau khi tạo tài khoản -->
+                <div id="authCreatedSecretBox" class="hidden p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 space-y-2 text-xs">
+                    <p class="font-extrabold text-emerald-700 dark:text-emerald-300">Tạo tài khoản thành công!</p>
+                    <p class="text-slate-700 dark:text-slate-200">Email: <b id="createdAccountEmail"></b></p>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-700 dark:text-slate-200">Mật khẩu: <b id="createdAccountPassword"></b></span>
+                        <button type="button" onclick="copyGeneratedPassword()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px]">Copy</button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="continueAsGuest()" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
+                    Tiếp tục không cần đăng nhập
+                </button>
+            </div>
+
+            <!-- Đã đăng nhập -->
+            <div id="authSignedInView" class="hidden space-y-4 text-center">
+                <img id="authUserAvatarImg" src="https://placehold.co/96x96/4f46e5/ffffff?text=U" alt="Avatar" class="w-16 h-16 rounded-full object-cover mx-auto border-4 border-indigo-100 dark:border-indigo-900">
+                <div class="space-y-0.5">
+                    <h4 id="authUserName" class="font-extrabold text-base text-slate-900 dark:text-white"></h4>
+                    <p id="authUserEmail" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                    <span id="authProviderBadge" class="inline-block mt-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400"></span>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <button type="button" onclick="closeAuthModal(); openAccountManageModal();" class="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-user-shield"></i> Quản lý tài khoản
+                    </button>
+                    <button type="button" onclick="syncCloudNow(true)" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu dữ liệu ngay
+                    </button>
+                    <button type="button" onclick="signOutUser()" class="w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ================= MODAL THÔNG BÁO ================= -->
     <div id="notificationsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-sm bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-4">
@@ -2754,6 +2821,270 @@
             window.addEventListener('beforeunload', () => persistAllChangesNow(false));
 
             if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+        };
+    </script>
+
+    <!-- ================= TÍCH HỢP LƯU TRỮ & ĐỒNG BỘ ĐÁM MÂY ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            updateProfile,
+            updateEmail,
+            updatePassword,
+            EmailAuthProvider,
+            reauthenticateWithCredential
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKvcEQxLrxwSh8-36m0eh6dfHihhW4LQw",
+            authDomain: "thinhenglish.firebaseapp.com",
+            projectId: "thinhenglish",
+            storageBucket: "thinhenglish.firebasestorage.app",
+            messagingSenderId: "475105087674",
+            appId: "1:475105087674:web:d448e2016c90f964d53283"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'thinhenglish-app';
+        const fbApp = initializeApp(firebaseConfig);
+        const fbAuth = getAuth(fbApp);
+        const fbDb = getFirestore(fbApp);
+
+        let currentCloudUser = null;
+        let cloudSyncTimer = null;
+
+        function getUserDocRef(uid) {
+            return doc(fbDb, 'artifacts', appId, 'users', uid, 'state', 'main');
+        }
+
+        function buildSnapshot() {
+            return {
+                vocabList,
+                completedLessons,
+                studyDays,
+                studyHistory: Array.isArray(studyHistory) ? studyHistory.slice(0, 150) : [],
+                appSettings,
+                xp: userXp,
+                streak: Number(localStorage.getItem(STORAGE_KEY_STREAK) || 0),
+                lastStreakDate: localStorage.getItem(STORAGE_KEY_LAST_STREAK_DATE) || '',
+                updatedAt: Date.now()
+            };
+        }
+
+        function applySnapshot(snap) {
+            if (!snap || typeof snap !== 'object') return;
+            if (Array.isArray(snap.vocabList) && snap.vocabList.length) vocabList = snap.vocabList;
+            if (Array.isArray(snap.completedLessons)) completedLessons = snap.completedLessons;
+            if (Array.isArray(snap.studyDays)) studyDays = snap.studyDays;
+            if (Array.isArray(snap.studyHistory)) studyHistory = snap.studyHistory;
+            if (snap.appSettings && typeof snap.appSettings === 'object') {
+                appSettings = { ...appSettings, ...snap.appSettings };
+            }
+            if (typeof snap.xp === 'number' && snap.xp >= 0) userXp = snap.xp;
+            if (typeof snap.streak === 'number' && snap.streak >= 0) {
+                localStorage.setItem(STORAGE_KEY_STREAK, String(snap.streak));
+            }
+            if (snap.lastStreakDate) {
+                localStorage.setItem(STORAGE_KEY_LAST_STREAK_DATE, snap.lastStreakDate);
+            }
+            persistAllChangesNow(false);
+            if (appSettings.appearance === 'system') {
+                applyDarkMode(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            } else {
+                applyDarkMode(appSettings.appearance === 'dark');
+            }
+            document.documentElement.style.fontSize = `${Number(appSettings.textSize) || 100}%`;
+            renderVocabList();
+            updateRoadmapProgressUI();
+            syncStreakByDate();
+            updateHomeUI();
+            applySettingsUI();
+            applyAppLanguage();
+        }
+
+        async function pushToCloud(showMsg = false) {
+            if (!currentCloudUser) return;
+            try {
+                await setDoc(getUserDocRef(currentCloudUser.uid), buildSnapshot(), { merge: true });
+                const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                setSyncStatus(`Đã đồng bộ đám mây • ${timeStr}`);
+                if (showMsg) showToast('Đã đồng bộ dữ liệu lên đám mây ☁️');
+            } catch (err) {
+                setSyncStatus('Lưu cục bộ • Chờ kết nối mạng');
+                if (showMsg) showToast('Không thể đồng bộ ngay lúc này: ' + (err?.message || 'Lỗi mạng'));
+            }
+        }
+
+        async function pullFromCloud(uid) {
+            try {
+                const snap = await getDoc(getUserDocRef(uid));
+                if (snap.exists()) {
+                    applySnapshot(snap.data());
+                    setSyncStatus('Đã đồng bộ đám mây ✓');
+                } else {
+                    await pushToCloud(false);
+                }
+            } catch (err) {
+                setSyncStatus('Đang dùng dữ liệu trên máy');
+            }
+        }
+
+        // Lắng nghe trạng thái đăng nhập đám mây
+        onAuthStateChanged(fbAuth, async (user) => {
+            currentCloudUser = user || null;
+            if (user) {
+                const name = user.displayName || (user.email ? user.email.split('@')[0] : 'Người dùng');
+                const photo = user.photoURL || `https://placehold.co/96x96/4f46e5/ffffff?text=${encodeURIComponent(name.charAt(0).toUpperCase())}`;
+                const sessionObj = {
+                    uid: user.uid,
+                    email: user.email || '',
+                    displayName: name,
+                    photoURL: photo,
+                    mode: 'cloud'
+                };
+                localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(sessionObj));
+                updateAuthUI(sessionObj, 'Tài khoản đám mây (đồng bộ mọi thiết bị)');
+                await pullFromCloud(user.uid);
+            }
+        });
+
+        // Ghi đè hàm lên lịch đồng bộ để tự đẩy lên đám mây
+        window.scheduleCloudSync = function () {
+            const session = safeJsonParse(localStorage.getItem(LOCAL_SESSION_KEY), null);
+            if (session?.email) {
+                const accounts = readAllAccounts();
+                if (accounts && accounts[session.email]) {
+                    accounts[session.email].snapshot = buildSnapshot();
+                    writeAllAccounts(accounts);
+                }
+            }
+            if (currentCloudUser) {
+                clearTimeout(cloudSyncTimer);
+                cloudSyncTimer = setTimeout(() => pushToCloud(false), 700);
+            }
+        };
+
+        window.syncCloudNow = function (showMsg = false) {
+            persistAllChangesNow(false);
+            if (currentCloudUser) {
+                pushToCloud(showMsg);
+            } else if (showMsg) {
+                showToast('Đã lưu dữ liệu trên máy. Hãy đăng nhập để đồng bộ đám mây.');
+            }
+        };
+
+        // Ghi đè Đăng ký / Đăng nhập bằng Email & Mật khẩu đám mây
+        window.handleLocalAuthSubmit = async function (e) {
+            e.preventDefault();
+            document.getElementById('authErrorBox')?.classList.add('hidden');
+            const nameInput = (document.getElementById('authNameInput')?.value || '').trim();
+            const email = (document.getElementById('authEmailInput')?.value || '').trim().toLowerCase();
+            const passInput = (document.getElementById('authPasswordInput')?.value || '').trim();
+            const confirmPassInput = (document.getElementById('authConfirmPasswordInput')?.value || '').trim();
+            if (!email) { showAuthError('Vui lòng nhập email cá nhân.'); return; }
+            if (passInput.length < 6) { showAuthError('Mật khẩu phải có ít nhất 6 ký tự.'); return; }
+
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const origHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang kết nối đám mây...';
+            }
+
+            try {
+                if (authMode === 'register') {
+                    if (!nameInput) { showAuthError('Vui lòng nhập tên hiển thị.'); return; }
+                    if (passInput !== confirmPassInput) { showAuthError('Mật khẩu nhập lại không khớp.'); return; }
+                    const cred = await createUserWithEmailAndPassword(fbAuth, email, passInput);
+                    await updateProfile(cred.user, { displayName: nameInput });
+                    currentCloudUser = cred.user;
+                    await pushToCloud(false);
+                    showToast(`Đã tạo tài khoản đám mây cho ${nameInput}!`);
+                    closeAuthModal();
+                } else {
+                    const cred = await signInWithEmailAndPassword(fbAuth, email, passInput);
+                    currentCloudUser = cred.user;
+                    await pullFromCloud(cred.user.uid);
+                    showToast(`Chào mừng trở lại, ${cred.user.displayName || email}!`);
+                    closeAuthModal();
+                }
+            } catch (err) {
+                const code = err?.code || '';
+                if (code === 'auth/email-already-in-use') showAuthError('Email này đã được đăng ký. Hãy chuyển sang tab Đăng nhập.');
+                else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                    showAuthError('Email hoặc mật khẩu không đúng.');
+                } else {
+                    showAuthError(err?.message || 'Không thể đăng nhập đám mây.');
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origHtml;
+                }
+            }
+        };
+
+        // Ghi đè Đăng xuất
+        window.signOutUser = async function () {
+            persistAllChangesNow(false);
+            if (currentCloudUser) {
+                await pushToCloud(false);
+                try { await signOut(fbAuth); } catch {}
+                currentCloudUser = null;
+            }
+            localStorage.removeItem(LOCAL_SESSION_KEY);
+            updateAuthUI(null);
+            closeAuthModal();
+            showToast('Đã đăng xuất');
+        };
+
+        // Ghi đè Đổi email & Đổi mật khẩu trên đám mây
+        window.handleUpdateAccountEmail = async function (e) {
+            e.preventDefault();
+            const newEmail = (document.getElementById('accEmailInput')?.value || '').trim().toLowerCase();
+            const password = (document.getElementById('accEmailPasswordInput')?.value || '').trim();
+            if (!currentCloudUser) { showToast('Vui lòng đăng nhập trước'); return; }
+            try {
+                const cred = EmailAuthProvider.credential(currentCloudUser.email, password);
+                await reauthenticateWithCredential(currentCloudUser, cred);
+                await updateEmail(currentCloudUser, newEmail);
+                document.getElementById('accEmailPasswordInput').value = '';
+                showToast('Đã đổi email tài khoản đám mây');
+            } catch (err) {
+                showToast(err?.message || 'Không thể đổi email');
+            }
+        };
+
+        window.handleUpdateAccountPassword = async function (e) {
+            e.preventDefault();
+            const curPass = (document.getElementById('accCurrentPasswordInput')?.value || '').trim();
+            const newPass = (document.getElementById('accNewPasswordInput')?.value || '').trim();
+            const confirmPass = (document.getElementById('accConfirmNewPasswordInput')?.value || '').trim();
+            if (!currentCloudUser) { showToast('Vui lòng đăng nhập trước'); return; }
+            if (newPass.length < 6) { showToast('Mật khẩu mới phải từ 6 ký tự'); return; }
+            if (newPass !== confirmPass) { showToast('Mật khẩu mới không khớp'); return; }
+            try {
+                const cred = EmailAuthProvider.credential(currentCloudUser.email, curPass);
+                await reauthenticateWithCredential(currentCloudUser, cred);
+                await updatePassword(currentCloudUser, newPass);
+                ['accCurrentPasswordInput', 'accNewPasswordInput', 'accConfirmNewPasswordInput'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+                showToast('Đã đổi mật khẩu đám mây thành công');
+            } catch (err) {
+                showToast(err?.message || 'Không thể đổi mật khẩu');
+            }
         };
     </script>
 </body>
